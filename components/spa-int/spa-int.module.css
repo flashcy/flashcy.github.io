@@ -1,0 +1,277 @@
+/* spa-int(SuGaR 프로젝트 페이지) 전용 스타일.
+   팔레트는 globals.css 의 --color-* 변수를 그대로 쓴다. */
+
+/* ---------- 단계 전환 뷰어 ---------- */
+.stageViewer { margin: 28px 0 8px; }
+.stageViewer :global(.mv-stage) { aspect-ratio: 16 / 9; }
+
+.stageBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.stageTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stageTabs li { display: flex; align-items: center; gap: 4px; margin: 0; }
+.stageTabs li::before { display: none; }
+.stageTabs button {
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 6px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+.stageTabs button:hover { color: var(--color-text); border-color: var(--color-accent); }
+.stageTabs button.isOn {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.stageArrow { color: var(--color-muted); font-size: 1.05rem; }
+.stageNote {
+  min-height: 3em;
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* ---------- 개선 전·후 비교 뷰어 ---------- */
+.compare { margin: 28px 0 8px; outline: none; }
+.compare:focus-visible { box-shadow: 0 0 0 3px var(--color-accent-soft); border-radius: var(--radius); }
+
+.folderTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-left: 10px;
+}
+.folderTabs button {
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 8px 14px 7px;
+  border: 1px solid var(--color-rule);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: var(--color-code-bg);
+  color: var(--color-muted);
+  cursor: pointer;
+  position: relative;
+  top: 1px;
+}
+.folderTabs button:hover { color: var(--color-text); }
+.folderTabs button.isOn {
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  font-weight: 600;
+  z-index: 1;
+}
+.folderBody {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-card-bg);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.videoWrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+}
+.sceneVideo { width: 100%; height: 100%; object-fit: contain; display: block; }
+.videoNote {
+  margin: 8px 0 16px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.splitStage {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-code-bg);
+}
+.splitStage :global(.mv-canvas) { touch-action: none; }
+.leftBadge { left: 12px !important; }
+.rightBadge { left: calc(50% + 12px) !important; }
+.splitLine {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 1px;
+  background: var(--color-rule);
+  pointer-events: none;
+}
+
+.compareBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.compareBtns { display: flex; gap: 8px; }
+.pill {
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 6px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+.pill:hover { color: var(--color-text); border-color: var(--color-accent); }
+.pill.isOn { background: var(--color-accent-soft); color: var(--color-text); border-color: var(--color-accent); }
+.count { margin-left: 8px; font-size: 0.8rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.sceneTitle { margin: 10px 0 0; font-size: 0.88rem; color: var(--color-muted); }
+.sceneTitle strong { color: var(--color-text); }
+
+/* ---------- 본문 ---------- */
+.prose { max-width: 820px; margin: 0 auto; line-height: 1.8; }
+.prose h3 { text-align: left !important; }
+.prose h4 { font-size: 1rem; font-weight: 600; margin: 28px 0 10px; }
+.eyebrow {
+  display: block;
+  text-align: center;
+  font-size: 0.76rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 0 0 8px;
+}
+.lead { color: var(--color-muted); }
+
+.eq {
+  margin: 14px 0 18px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-code-bg);
+  border-radius: 0 10px 10px 0;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+  font-size: 1.04rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.eq small { font-family: var(--base-font); font-size: 0.78rem; color: var(--color-muted); margin-left: 12px; }
+
+.box {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-card-bg);
+  box-shadow: var(--shadow);
+}
+.box > :last-child { margin-bottom: 0; }
+.boxTitle { font-weight: 600; margin: 0 0 10px; }
+.question { border-left: 4px solid var(--color-accent); }
+.answer { background: var(--color-accent-soft); }
+.caution { font-size: 0.88rem; color: var(--color-muted); }
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: .04em;
+  padding: 1px 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  vertical-align: 1px;
+}
+
+.claim {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-card-bg);
+}
+.claim h4 { margin-top: 0; }
+.claim dl { display: grid; grid-template-columns: 92px 1fr; gap: 8px 14px; margin: 0; font-size: 0.92rem; }
+.claim dt { font-weight: 600; color: var(--color-text); }
+.claim dd { margin: 0; color: var(--color-text); }
+.claim dd ul { margin: 0; }
+.judge { color: var(--color-accent); }
+
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.option {
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  background: var(--color-code-bg);
+}
+.option b { display: block; margin-bottom: 4px; }
+
+.figRow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+.figRow3 { grid-template-columns: repeat(3, 1fr); }
+.figRow figure { margin: 0; }
+.figRow img { width: 100%; border-radius: 10px; border: 1px solid var(--color-rule); display: block; }
+.figRow figcaption { font-size: 0.82rem; color: var(--color-muted); margin-top: 6px; line-height: 1.5; text-align: center; }
+
+.teaserCap { margin: 10px 2px 0; font-size: 0.82rem; line-height: 1.55; color: var(--color-muted); }
+
+.contrib { display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; margin: 0 0 14px; }
+.contrib dt { font-weight: 600; }
+.contrib dd { margin: 0; }
+
+.refs { font-size: 0.88rem; line-height: 1.65; padding-left: 1.4em; }
+.refs li { margin-bottom: 6px; }
+
+@media (max-width: 720px) {
+  .options, .figRow { grid-template-columns: 1fr; }
+  .claim dl { grid-template-columns: 1fr; }
+  .splitStage { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- 목차 ---------- */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  padding: 18px var(--page-pad) 4px;
+}
+.toc a {
+  font-size: 0.84rem;
+  padding: 5px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  color: var(--color-muted);
+}
+.toc a:hover { color: var(--color-text); border-color: var(--color-accent); text-decoration: none; }
+.basis { text-align: center; font-size: 0.78rem; color: var(--color-muted); margin: 6px 0 0; }
+.prose details { margin: 14px 0; border: 1px solid var(--color-rule); border-radius: 10px; padding: 10px 14px; background: var(--color-card-bg); }
+.prose summary { cursor: pointer; font-weight: 600; color: var(--color-text); }
+.prose details[open] summary { margin-bottom: 10px; }
+.prose table { width: 100%; }
+
+/* 본문 표: 긴 글이 들어가므로 왼쪽 정렬, 첫 열은 줄바꿈하지 않는다 */
+.prose :global(.paper-table) td { text-align: left; vertical-align: top; line-height: 1.6; }
+.prose :global(.paper-table) th { text-align: left; }
+.prose :global(.paper-table) td:first-child { white-space: nowrap; }
+.prose :global(.paper-table) table { font-size: 0.86rem; }
+.claim :global(.paper-table) { margin: 10px 0; }
