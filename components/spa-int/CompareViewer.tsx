@@ -14,7 +14,7 @@ export type CompareScene = {
   title: string;
   video: string;
   poster: string;
-  videoNote: string;
+  videoNote?: string;
   base: string;
   camera: { target: number[]; dist: number; pitchDeg: number; yawDeg: number; minDist: number; maxDist: number };
   stats?: string;
@@ -123,9 +123,8 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
           <button type="button" className="mv-arrow mv-next" aria-label="다음 장면" onClick={() => go(idx + 1)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" /></svg>
           </button>
-          <span className="mv-badge">원래 장면</span>
+          <span className="mv-badge">입력 장면</span>
         </div>
-        <p className={s.videoNote}>{sc.videoNote}</p>
 
         <div className={s.splitStage}>
           <canvas ref={canvasRef} className="mv-canvas" aria-label="왼쪽 개선 전, 오른쪽 개선 후 메시" />
@@ -138,21 +137,21 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
         </div>
 
         <div className={s.compareBar}>
-          <div className={s.compareBtns}>
+          <div className={s.switchRow}>
+            <span id="spa-color-label">색</span>
             <button
               type="button"
-              className={`${s.pill} ${color ? s.isOn : ''}`}
-              aria-pressed={color}
+              role="switch"
+              aria-checked={color}
+              aria-labelledby="spa-color-label"
+              className={`${s.switch} ${color ? s.switchOn : ''}`}
               onClick={() => {
                 const c = !color;
                 setColor(c);
                 apiRef.current?.setColor(c);
               }}
             >
-              색 입히기 {color ? '켬' : '끔'}
-            </button>
-            <button type="button" className={s.pill} onClick={() => apiRef.current?.resetView()}>
-              시점 처음으로
+              <span className={s.knob} />
             </button>
           </div>
           <div className="mv-dots" role="tablist" aria-label="장면">
@@ -171,10 +170,6 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
             <span className={s.count}>{idx + 1} / {scenes.length}</span>
           </div>
         </div>
-        <p className={s.sceneTitle}>
-          <strong>{sc.title}</strong>
-          {sc.stats ? <span> · {sc.stats}</span> : null}
-        </p>
       </div>
     </div>
   );

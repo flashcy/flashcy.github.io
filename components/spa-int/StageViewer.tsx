@@ -48,19 +48,18 @@ export default function StageViewer({ base, tabs }: { base: string; tabs: Tab[] 
       </div>
 
       <div className={s.stageBar}>
-        <ol className={s.stageTabs} role="tablist" aria-label="보기 단계">
+        <ol className={s.chevrons} role="tablist" aria-label="보기 단계">
           {tabs.map((t, i) => (
             <li key={t.label}>
               <button
                 type="button"
                 role="tab"
                 aria-selected={i === stage}
-                className={i === stage ? s.isOn : undefined}
+                className={i === stage ? s.isOn : i < stage ? s.isDone : undefined}
                 onClick={() => apiRef.current?.setStage(i)}
               >
                 {t.label}
               </button>
-              {i < tabs.length - 1 && <span className={s.stageArrow} aria-hidden="true">›</span>}
             </li>
           ))}
         </ol>

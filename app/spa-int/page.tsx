@@ -87,10 +87,7 @@ export default function Page() {
               aria-label="Dr. Johnson 장면의 SuGaR 메시를 회색 음영에서 텍스처로 바꿔 보여 주는 영상"
             />
             <p className={s.teaserCap}>
-              우리 팀이 공식 SuGaR 코드로 DeepBlending 데이터셋의 Dr. Johnson 장면을 학습해 얻은 메시입니다.
-              처음에는 회색 음영으로, 이어서 SuGaR가 내보낸 텍스처를 입혀 보여 줍니다.
-              결과 파일 이름(<code>decim200000</code>, <code>gaussperface6</code>)으로 보아 공식 코드의 <code>low_poly</code> 설정으로 만든 메시입니다. README는 이 설정을 꼭짓점 20만 개, 삼각형당 가우시안 6개로 설명합니다. 실제 메시는 꼭짓점 104,417개, 삼각형 198,398개이고, 가우시안은 삼각형당 6개씩 1,190,388개입니다. 이 메시는 결합 정제(메시와 메시 삼각형에 붙인 가우시안을 함께 최적화하는 단계)까지 마친 결과입니다. 표면 정렬 정규화(가우시안을 표면 위에 납작하게 모으는 손실 항)를 공식 코드의 어느 방식으로 했는지와 결합 정제 반복 횟수는 기록이 남아 있지 않습니다.
-              Dr. Johnson은 원문이 렌더링 품질 평가에 쓴 장면 중 하나입니다.
+              우리 팀이 공식 SuGaR 코드로 DeepBlending 데이터셋의 Dr. Johnson 장면을 학습해 얻은 메시다. 처음에는 회색 음영으로, 이어서 SuGaR가 내보낸 텍스처를 입혀 보여 준다. Dr. Johnson은 원문이 렌더링 품질 평가에 쓴 장면 중 하나다.
             </p>
           </div>
         </div>
