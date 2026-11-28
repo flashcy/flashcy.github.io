@@ -20,9 +20,10 @@ export default function Evidence() {
         <div className={s.prose}>
           <span className={s.eyebrow}>04 · Claims &amp; Evidence</span>
           <h2>주장과 실험 근거</h2>
+          <p>평가 시점에서 렌더링한 이미지와 정답 이미지를 비교합니다. PSNR과 SSIM은 높을수록, 지각적 이미지 차이를 나타내는 LPIPS는 낮을수록 좋습니다.</p>
 
           <Claim title="추출 방법에 따른 렌더링 품질">
-            <p>같은 표면 정렬 정규화와 비슷한 꼭짓점 수에서, SuGaR의 추출 방법이 Marching Cubes와 가우시안 중심을 사용한 Poisson 재구성보다 세 지표에서 모두 앞섭니다.</p>
+            <p>같은 표면 정렬 정규화에서 꼭짓점을 약 100만 개로 맞추고 추출 방법을 비교합니다. SuGaR는 시험한 세 등위면 값 모두에서 두 비교 방법보다 앞섭니다. 기본값에서 PSNR은 24.87 dB로 Marching Cubes의 23.91 dB, 가우시안 중심을 사용한 Poisson 재구성의 23.76 dB보다 높습니다.</p>
             <Fig
               narrow
               src={`${P}/table2.png`}
@@ -35,7 +36,7 @@ export default function Evidence() {
 
           <Claim title="다른 방법과의 렌더링 비교">
             <p>
-              Mip-NeRF 360에서는 결합 정제 7,000회부터 표의 메시 기반 방법보다 각 비교 지표에서 앞섭니다. 15,000회 모델의 전체 평균은 Instant-NGP와 Plenoxels보다 좋고, 3DGS와 Mip-NeRF 360보다 낮습니다.
+              Mip-NeRF 360의 실내 장면에서 SuGaR의 PSNR은 2,000회 정제 시 26.29 dB, 7,000회 시 28.73 dB입니다. 실내 메시 기반 비교 방법인 BakedSDF는 27.06 dB입니다. 15,000회 모델은 전체 평균 지표에서 Instant-NGP와 Plenoxels에 앞서고, 3DGS와 Mip-NeRF 360에 뒤처집니다.
             </p>
             <Fig
               src={`${P}/table1.png`}
@@ -76,7 +77,7 @@ export default function Evidence() {
           </Claim>
 
           <Claim title="결합 정제 횟수와 렌더링 세부">
-            <p>2,000회 정제한 모델에서도 장면의 주된 구조가 보입니다. 횟수를 늘리면 평균 PSNR이 올라가고, 자전거 바퀴살처럼 가는 구조가 더 뚜렷해집니다.</p>
+            <p>2,000회 정제한 모델에서도 장면의 주된 구조가 보입니다. 7,000회와 15,000회에서는 메시 해상도보다 가는 자전거 바퀴살도 표면에 붙인 가우시안으로 더 선명하게 렌더링됩니다.</p>
             <Fig
               src={`${P}/fig8.jpg`}
               width={1000}
