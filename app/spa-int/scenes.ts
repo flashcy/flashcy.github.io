@@ -2,7 +2,7 @@ import type { CompareScene } from '@/components/spa-int/CompareViewer';
 
 /* 개선 전·후 비교 뷰어의 장면 목록. F-score는 정답 구와 비교한 값(3 mm 기준, 이 페이지를 만들며 잰 값). 2·5 mm 값은 형상 측정 표에 있다. */
 const A = '/assets/spa-int';
-const synthCam = { target: [0, 0, 0.8], dist: 0.6, pitchDeg: 24, yawDeg: -90, minDist: 0.22, maxDist: 1.4 };
+const synthCam = { target: [0, 0, 0.8], dist: 0.5, pitchDeg: 24, yawDeg: -90, minDist: 0.22, maxDist: 1.4 };
 
 export const COMPARE_SCENES: CompareScene[] = [
   {
@@ -13,7 +13,7 @@ export const COMPARE_SCENES: CompareScene[] = [
     poster: `${A}/video/wine.jpg`,
     videoNote: '와인잔 사진 100장을 파일 번호 순서로 이은 영상입니다. 촬영한 카메라가 잔 둘레를 도는 경로를 그대로 보여 줍니다.',
     base: `${A}/compare/wine`,
-    camera: { target: [0, 0, 0.1], dist: 0.5, pitchDeg: 14, yawDeg: -90, minDist: 0.18, maxDist: 1.2 },
+    camera: { target: [0, 0, 0.1], dist: 0.42, pitchDeg: 14, yawDeg: -90, minDist: 0.18, maxDist: 1.2 },
     stats: '형상 수치는 재지 않았습니다(정답 형상 없이 눈으로만 비교)',
   },
   {

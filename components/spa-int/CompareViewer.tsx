@@ -104,6 +104,12 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
       </div>
 
       <div className={s.folderBody}>
+        <button type="button" className={`mv-arrow ${s.blockPrev}`} aria-label="이전 장면" onClick={() => go(idx - 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" /></svg>
+        </button>
+        <button type="button" className={`mv-arrow ${s.blockNext}`} aria-label="다음 장면" onClick={() => go(idx + 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" /></svg>
+        </button>
         <div className={s.videoWrap}>
           <video
             ref={videoRef}
@@ -117,12 +123,6 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
             preload="metadata"
             aria-label={`${sc.title} 원래 장면 영상`}
           />
-          <button type="button" className="mv-arrow mv-prev" aria-label="이전 장면" onClick={() => go(idx - 1)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" /></svg>
-          </button>
-          <button type="button" className="mv-arrow mv-next" aria-label="다음 장면" onClick={() => go(idx + 1)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" /></svg>
-          </button>
           <span className="mv-badge">입력 장면</span>
         </div>
 
@@ -137,22 +137,28 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
         </div>
 
         <div className={s.compareBar}>
-          <div className={s.switchRow}>
-            <span id="spa-color-label">색</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={color}
-              aria-labelledby="spa-color-label"
-              className={`${s.switch} ${color ? s.switchOn : ''}`}
-              onClick={() => {
-                const c = !color;
-                setColor(c);
-                apiRef.current?.setColor(c);
-              }}
-            >
-              <span className={s.knob} />
-            </button>
+          <div className={s.surfaceCtl}>
+            <span id="spa-surface-label">메시 표면</span>
+            <div className={s.seg} role="radiogroup" aria-labelledby="spa-surface-label">
+              {[
+                { on: true, label: '텍스처' },
+                { on: false, label: '회색' },
+              ].map((o) => (
+                <button
+                  key={o.label}
+                  type="button"
+                  role="radio"
+                  aria-checked={color === o.on}
+                  className={color === o.on ? s.isOn : undefined}
+                  onClick={() => {
+                    setColor(o.on);
+                    apiRef.current?.setColor(o.on);
+                  }}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="mv-dots" role="tablist" aria-label="장면">
             {scenes.map((x, i) => (

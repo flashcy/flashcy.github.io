@@ -386,3 +386,45 @@
 .pipeline li.pipeShape { background: #3b5b8c; color: #fff; }
 .pipeline li.pipeShape span { color: #dbe6f5; }
 @media (max-width: 720px) { .pipeline { flex-direction: column; } .pipeline li, .pipeline li:first-child, .pipeline li:last-child { margin: 0 0 4px; clip-path: none; border-radius: 6px; } }
+
+/* ---------- 비교 뷰어: 같은 비율(16:9)의 세 화면, 블록 양옆 화살표, 표면 선택 ---------- */
+.folderBody { position: relative; }
+.videoWrap { width: calc(50% - 6px); aspect-ratio: 16 / 9; margin: 0 auto 12px; }
+.splitStage { aspect-ratio: 32 / 9; }
+.blockPrev { left: -20px; z-index: 2; }
+.blockNext { right: -20px; z-index: 2; }
+.surfaceCtl { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; color: var(--color-muted); }
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: var(--color-code-bg);
+}
+.seg button {
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 5px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+}
+.seg button:hover { color: var(--color-text); }
+.seg button.isOn { background: var(--color-accent); color: var(--color-on-accent); font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+@media (max-width: 720px) {
+  .videoWrap { width: 100%; }
+  .splitStage { aspect-ratio: 16 / 9; }
+  .blockPrev { left: 4px; }
+  .blockNext { right: 4px; }
+}
+
+/* ---------- 문제 한 문장 / 사전 지식 상자 ---------- */
+.lead2 { font-size: 1.06rem; line-height: 1.7; padding: 12px 16px; border-left: 3px solid var(--color-accent); background: var(--color-accent-soft); border-radius: 0 10px 10px 0; }
+.prose details.prelim { border-left: 3px solid var(--color-accent); }
+.prose details.prelim summary { font-weight: 600; }
+.prose details.prelim summary span { font-weight: 400; color: var(--color-muted); font-size: 0.88rem; margin-left: 6px; }
