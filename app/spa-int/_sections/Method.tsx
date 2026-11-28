@@ -1,6 +1,14 @@
 import s from '@/components/spa-int/spa-int.module.css';
 import Fig from '@/components/spa-int/Fig';
-import { DensityProfile } from '@/components/spa-int/Diagrams';
+import MathText from '@/components/spa-int/MathText';
+import { DensityProfile, PreliminariesDiagrams } from '@/components/spa-int/Diagrams';
+import { IcoSurfaceAlign, IcoMesh, IcoRefine } from '@/components/spa-int/Icons';
+
+const STEPS = [
+  { id: 'surface-alignment', title: '표면 정렬 정규화', Icon: IcoSurfaceAlign },
+  { id: 'mesh-extraction', title: '메시 추출', Icon: IcoMesh },
+  { id: 'joint-refinement', title: '결합 정제', Icon: IcoRefine },
+];
 
 export default function Method() {
   return (
@@ -9,249 +17,123 @@ export default function Method() {
         <div className={s.prose}>
           <span className={s.eyebrow}>02 · Method</span>
           <h2>핵심 방법</h2>
+          <p>가우시안을 표면에 정렬한 뒤 메시를 추출합니다. 렌더링을 더 다듬고 싶다면 결합 정제를 적용할 수 있습니다.</p>
+          <nav className={s.methodSteps} aria-label="핵심 방법 단계">
+            <ol>
+              {STEPS.map(({ id, title, Icon }, index) => (
+                <li key={id}>
+                  {index > 0 && <span className={s.methodArrow} aria-hidden="true">›</span>}
+                  <a href={'#' + id}>
+                    <Icon />
+                    <span>{title}</span>
+                    {id === 'joint-refinement' && <small>선택</small>}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
           <details className={s.prelim}>
-            <summary>사전 지식: 3DGS 장면, SfM, 가우시안 밀도, 등위면, 깊이맵<span>이미 안다면 접어 둔 채 넘어가도 된다</span></summary>
-            <h4>3DGS 장면</h4>
-            <p>
-              3D 가우시안은 중심에서 멀어질수록 옅어지는 타원체 모양의 덩어리다. 3DGS 장면은 이런 가우시안을 아주 많이 모은 것이다.
-              가우시안 하나는 다음 값을 갖는다(Sec. 3).
-            </p>
-            <ul>
-              <li><strong>중심 μ</strong>: 타원체의 위치.</li>
-              <li><strong>공분산 Σ</strong>: 타원체의 모양. 세 축의 길이와, 축의 방향을 나타내는 회전으로 나눠 저장한다.</li>
-              <li><strong>불투명도 α ∈ [0, 1]</strong>: 가우시안 중심에서 뒤를 얼마나 가리는지 정한다. 가리는 정도는 중심에서 멀수록 줄어든다. α = 0이면 보이지 않는다.</li>
-              <li><strong>색</strong>: 보는 방향에 따라 달라질 수 있다. 방향에 따른 색을 나타내는 구면 조화 계수로 저장한다.</li>
-            </ul>
-            <p>
-              3DGS는 가우시안을 화면에 투영한 뒤, 카메라에 가까운 가우시안부터 불투명도만큼 색을 겹쳐 이미지를 만든다. 이 과정을 렌더링이라 한다.
-              학습은 학습 사진마다 그 시점에서 렌더링한 이미지가 사진과 비슷해지도록 가우시안의 값을 고치는 과정이다.
-              학습 중에 가우시안을 계속 더하므로, 실제 장면에서는 가우시안이 보통 백만 개에서 수백만 개 생긴다(Sec. 1, Sec. 3).
-            </p>
-            <h4>카메라와 SfM</h4>
-            <ul>
-              <li><strong>SfM</strong>(Structure from Motion)은 여러 장의 사진에서 카메라의 자세(위치와 방향)와 성긴 3D 점들을 함께 추정하는 방법이다. SfM이 추정한 성긴 3D 점들을 SfM 점군이라 한다. 원문은 가우시안의 처음 위치를 SfM 점군에서 잡는다고만 적는다(Sec. 3).</li>
-              <li>카메라의 자세와 내부 파라미터를 어디서 얻는지는 원문에 없다. 공식 코드의 README에 따르면, 공식 코드는 COLMAP(널리 쓰이는 SfM 프로그램) 형식의 데이터셋을 입력으로 받는다.</li>
-            </ul>
-            <h4>가우시안 밀도, 등위면, 깊이맵</h4>
-            <ul>
-              <li><strong>가우시안 밀도</strong>: 공간의 한 점에서, 각 가우시안이 그 점에서 갖는 값(중심에서 1이고 멀어질수록 0으로 줄어든다)에 불투명도를 곱해 모두 더한 값이다(Sec. 4.1, Eq. 1). 가우시안이 몰린 곳에서는 크고, 가우시안에서 먼 곳에서는 0에 가깝다.</li>
-              <li><strong>등위면</strong>: 밀도가 정해진 값 λ와 같은 점들이 이루는 면이다. 지도에서 높이가 같은 점을 이은 등고선의 3차원판이다. SuGaR는 λ = 0.3인 등위면을 표면으로 보고 메시를 만든다(Sec. 5.1). 추출 방법을 비교한 Table 2는 λ = 0.1, 0.5도 시험한다.</li>
-              <li><strong>깊이맵</strong>: 픽셀마다 학습 카메라(학습 사진을 찍은 카메라 시점)에서 본 깊이를 담은 이미지다. 원문은 3DGS의 래스터라이저(가우시안을 화면에 투영해 앞에서부터 색을 겹쳐 그리는 GPU 코드)를 확장해 깊이맵을 렌더링한다고 쓴다(Sec. 4.1). 공식 학습 코드는 각 가우시안 중심의 깊이를 색 자리에 넣어, 카메라에 가까운 가우시안부터 불투명도만큼 겹친다. <span className={s.tag}>우리 해석</span>그래서 불투명한 표면이 있으면 깊이맵의 값은 그 표면의 깊이에 가깝다. 원문은 렌더링한 깊이맵이 정확하지 않다고 쓴다(Fig. 6).</li>
-            </ul>
+            <summary lang="en">Preliminaries</summary>
+            <PreliminariesDiagrams />
           </details>
+
+          <h3 className={s.methodTarget} id="surface-alignment" tabIndex={-1}>표면 정렬 정규화</h3>
           <p>
-            SuGaR의 메시는 표면 정렬 정규화와 메시 추출, 이 두 단계에서 나온다. 결합 정제는 추출한 메시를 다듬고 렌더링 품질을 높이는 선택 단계다.
-          </p>
-          <div className="paper-table">
-            <table>
-              <thead><tr><th>단계</th><th>하는 일</th><th>원문 위치</th><th>학습 반복과 시간 (V100 한 장)</th></tr></thead>
-              <tbody>
-                <tr><td className="row-label">표면 정렬 정규화</td><td>3DGS 학습에 손실 항을 더해, 가우시안이 표면 위에 납작하게 놓이도록 유도한다.</td><td>Sec. 4.1</td><td>3DGS 7,000회 → 불투명도를 0이나 1로 모는 학습 2,000회 → 정규화 학습 6,000회. 모두 15,000회, 보통 15–45분</td></tr>
-                <tr><td className="row-label">메시 추출</td><td>밀도가 등위면 값 λ(기본 0.3)인 면 위의 점을 찾고, 그 점으로 메시를 만든다.</td><td>Sec. 4.2</td><td>학습 없음. 보통 5–10분</td></tr>
-                <tr><td className="row-label">결합 정제 (선택)</td><td>메시 삼각형마다 새 가우시안을 붙이고, 메시와 가우시안을 함께 최적화한다. 원문은 정제를 N×1,000회 한 모델을 R-SuGaR-NK라 부른다(Sec. 5.2).</td><td>Sec. 4.3, 보충 자료 Sec. 7</td><td>2,000회, 7,000회, 15,000회 중 하나. 수 분–1시간</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>기호</h3>
-          <div className="paper-table">
-            <table>
-              <thead><tr><th>기호</th><th>뜻</th></tr></thead>
-              <tbody>
-                <tr><td>p</td><td>3D 공간의 한 점</td></tr>
-                <tr><td>μ<sub>g</sub>, Σ<sub>g</sub>, α<sub>g</sub></td><td>가우시안 g의 중심, 공분산, 불투명도</td></tr>
-                <tr><td>s<sub>g</sub></td><td>가우시안 g의 세 축 방향 크기(그 방향의 표준편차) 중 가장 작은 값</td></tr>
-                <tr><td>n<sub>g</sub></td><td>가장 작은 크기에 해당하는 축의 방향</td></tr>
-                <tr><td>g*(p)</td><td>점 p에서 마할라노비스 거리의 제곱 (p − μ<sub>g</sub>)ᵀ Σ<sub>g</sub>⁻¹ (p − μ<sub>g</sub>)가 가장 작은 가우시안 (Eq. 3). p가 바뀌면 g*도 바뀐다</td></tr>
-                <tr><td>중심 평면</td><td>g*의 중심 μ<sub>g*</sub>를 지나고 n<sub>g*</sub>에 수직인 평면</td></tr>
-                <tr><td>λ</td><td>등위면 값. 메시를 뽑는 밀도의 값이다. 원문 기본값은 0.3</td></tr>
-                <tr><td>ln</td><td>자연로그. 원문은 log로 쓴다</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p className={s.lead}>원문은 g*를 &ldquo;가장 가까운 가우시안&rdquo;이라고도, &ldquo;기여가 가장 큰 가우시안&rdquo;이라고도 부른다. 두 표현은 불투명도가 모두 같으면 같은 가우시안을 가리킨다(우리 추론).</p>
-
-          <h3>표면 정렬 정규화 (Sec. 4.1)</h3>
-          <p>정규화 항 R은 여섯 개의 양으로 설명한다. d → d̄ → f̄ → f는 한 줄로 이어지고, f̂는 깊이맵에서 따로 구한다. 표에 각 양의 이름과 계산을 정리했다.</p>
-          <div className="paper-table">
-            <table>
-              <thead><tr><th>기호</th><th>이 페이지의 이름</th><th>계산</th><th>학습 중에 계산하나</th></tr></thead>
-              <tbody>
-                <tr><td>d(p)</td><td>밀도</td><td>가우시안 값에 불투명도를 곱해 더한 값 (Eq. 1)</td><td>예</td></tr>
-                <tr><td>d̄(p)</td><td>이상적인 밀도</td><td>잘 퍼짐·납작함·불투명함이 성립할 때의 밀도 (Eq. 5)</td><td>아니요, 설명용</td></tr>
-                <tr><td>f̄(p)</td><td>이상적인 밀도에서 되찾은 거리</td><td>d̄를 거리에 대해 푼 값 (Eq. 6)</td><td>아니요, 설명용</td></tr>
-                <tr><td>f(p)</td><td>밀도로 계산한 거리</td><td>f̄의 식에서 d̄ 대신 d를 넣은 값 (Eq. 7)</td><td>예</td></tr>
-                <tr><td>f̂(p)</td><td>깊이로 추정한 거리</td><td>렌더링한 깊이맵과 p의 깊이 차이 (Fig. 5)</td><td>예</td></tr>
-                <tr><td>R</td><td>정규화 항</td><td>점마다 |f̂ − f|를 구해 평균한 값 (Eq. 8)</td><td>예</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p><strong>밀도 d.</strong> 점 p의 밀도는 모든 가우시안 값을 불투명도로 가중해 더한 값이다(Eq. 1).</p>
-          <div className={s.eq}>d(p) = Σ<sub>g</sub> α<sub>g</sub> · exp( −½ (p − μ<sub>g</sub>)ᵀ Σ<sub>g</sub>⁻¹ (p − μ<sub>g</sub>) )<small>Eq. 1</small></div>
-
-          <p><strong>이상적인 밀도 d̄.</strong> &ldquo;문제와 가정&rdquo; 절의 잘 퍼짐·납작함·불투명함이 성립하면 Eq. 1이 다음처럼 바뀐다.</p>
-          <ul>
-            <li><strong>잘 퍼짐</strong>: 표면 근처의 점 p에서는 g* 하나가 밀도의 대부분을 차지한다고 근사한다(Eq. 2–3).</li>
-            <li><strong>납작함</strong>: 가장 작은 크기 s<sub>g*</sub>가 다른 두 크기보다 훨씬 작으므로, 지수 안의 마할라노비스 거리 제곱에서 다른 두 축 방향의 항(이 페이지에서는 평면 방향 항이라 부른다)은 상대적으로 작다. 그래서 지수 안의 값은 법선 방향 항 ⟨p − μ<sub>g*</sub>, n<sub>g*</sub>⟩² / s<sub>g*</sub>²으로 근사된다(Eq. 4).</li>
-            <li><strong>불투명함</strong>: α<sub>g*</sub> = 1이 된다.</li>
-          </ul>
-          <p>이렇게 얻은 밀도가 이상적인 밀도 d̄다(Eq. 5).</p>
-          <div className={s.eq}>d̄(p) = exp( −⟨p − μ<sub>g*</sub>, n<sub>g*</sub>⟩² / (2 s<sub>g*</sub>²) )<small>Eq. 5</small></div>
-          <p>⟨p − μ<sub>g*</sub>, n<sub>g*</sub>⟩는 점 p에서 중심 평면까지 잰 부호 있는 거리다. 그래서 d̄는 이 거리와 s<sub>g*</sub>로 정해진다.</p>
-
-          <p>
-            <strong>거리 f̄와 f.</strong> 이상적인 밀도 d̄의 식을 거리에 대해 풀면 f̄(p) = ± s<sub>g*</sub> · √(−2 ln d̄(p))이다(Eq. 6).
-            부호 ±는 점 p가 중심 평면의 어느 쪽에 있는지를 나타낸다. Eq. 5를 대입하면 |f̄(p)| = |⟨p − μ<sub>g*</sub>, n<sub>g*</sub>⟩|이다. 그래서 |f̄(p)|는 언제나 점 p에서 중심 평면까지의 거리와 같다.
-            원문은 f̄의 식에서 d̄ 자리에 실제 밀도 d를 넣은 함수를 정의하고, 이를 &ldquo;이상적인 거리 함수&rdquo;라 부른다(Eq. 7).
-          </p>
-          <div className={s.eq}>f(p) = ± s<sub>g*</sub> · √( −2 ln d(p) )<small>Eq. 7</small></div>
-          <p>
-            &ldquo;이상적인&rdquo;이라는 이름과 달리 f는 실제 밀도 d로 계산한다. 원문 정오표는 d = d̄인 이상적인 경우에 이 함수가 실제 표면과 맞아떨어진다(aligns with the true surface)고 쓴다. 이때 |f|는 중심 평면까지의 거리와 같다. 원문 Sec. 4.1은 점에서 실제 표면까지의 거리를 중심 평면까지의 거리로 근사한다.
-            f는 실제 밀도 d를 쓰므로 불투명도와 이웃 가우시안의 영향을 받는다.
-          </p>
-
-          <p>
-            <strong>깊이로 추정한 거리 f̂.</strong> 학습 카메라에서 가우시안 장면의 깊이맵을 렌더링한다.
-            원문 본문은 점 p의 깊이와, p가 투영된 픽셀의 렌더링 깊이의 차이를 f̂(p)로 쓴다(Sec. 4.1). Fig. 5 설명은 같은 값을 시선 위 3D 거리로 적는다. 어느 쪽이든 표면 법선 방향이 아니라 시선을 따라 잰 값이다.
-            그래서 시선이 표면에 비스듬할수록 f̂는 표면까지 수직 거리보다 길게 나온다고 우리는 본다.
+            점 하나에서 표면까지의 거리를 두 가지 방식으로 구합니다. 가우시안 밀도로 계산한 거리 <MathText>f(p)</MathText>와 깊이맵으로 추정한 거리 <MathText>f̂(p)</MathText>입니다. 두 값의 차이를 줄이면 가우시안이 표면을 따라 납작해지고 겹침이 줄어듭니다.
           </p>
           <Fig
             narrow
             src="/assets/spa-int/paper/fig5.jpg"
-            alt="원문 Fig. 5: 깊이맵으로 f̂(p)를 추정하는 방법"
-            caption={<><b>원문 Fig. 5.</b> 노란 타원체는 가우시안, 보라색 판은 렌더링한 깊이맵이다. 카메라에서 점 p(하늘색)를 지나는 시선이 깊이맵과 만나는 점과 p 사이의 3D 거리(빨간 선분)가 f̂(p)다.</>}
+            width={561}
+            height={438}
+            alt="카메라에서 출발한 광선 위의 점과 깊이맵 사이 거리를 나타낸 도식"
+            caption={<><b>Fig. 5.</b> 하늘색 점에서 깊이맵(보라색)까지 시선을 따라 잰 거리입니다. 빨간 선이 깊이 기반 추정값 <MathText>f̂(p)</MathText>를 나타냅니다.</>}
           />
-
-          <p><strong>정규화 항 R.</strong> 밀도로 계산한 거리 f와 깊이로 추정한 거리 f̂를 맞춘다(Eq. 8). </p>
-          <div className={s.eq}>R = (1 / |P|) · Σ<sub>p ∈ P</sub> | f̂(p) − f(p) |<small>Eq. 8</small></div>
-          <p>P는 R을 계산할 점의 집합이고, |P|는 그 점의 수다.</p>
-
-          <p>
-            <strong>정규화 항 R이 하는 일.</strong> 원문은 f와 f̂의 차이를 줄이면 가우시안이 납작하고, 불투명하고, 이웃과 덜 겹치도록 유도된다고 쓴다.
-            원문은 R = 0이 잘 퍼짐·납작함·불투명함이 모두 성립하는 조건과 같다고 증명하지는 않는다.
-          </p>
-          <p>
-            <span className={s.tag}>우리 해석</span>f가 d̄가 아니라 실제 밀도 d로 계산되므로, 반투명하거나 이웃과 겹친 가우시안은 f를 중심 평면까지 거리에서 벗어나게 한다. 그러면 f가 f̂와 어긋나 R이 커질 수 있다.
-            f̂도 불투명도로 섞어 렌더링한 깊이라서, 불투명도와 겹침에 간접적으로 반응한다.
-          </p>
-
+          <div className={s.eq}>
+            <MathText>ℛ = (1 / |P|) · ∑<sub>p ∈ P</sub> |f̂(p) − f(p)|</MathText>
+            <small>Eq. 8</small>
+          </div>
+          <p><MathText>P</MathText>는 가우시안 분포에서 뽑은 점들의 집합입니다. 논문은 이 점들에서 두 거리의 차이를 평균합니다.</p>
           <details>
-            <summary>자세히: 원문의 세부와 공식 코드</summary>
+            <summary>밀도와 거리 계산</summary>
+            <p>점 <MathText>p</MathText>의 밀도 <MathText>d(p)</MathText>는 각 가우시안의 값을 불투명도로 가중해 더한 값입니다. <MathText>μ<sub>g</sub></MathText>, <MathText>Σ<sub>g</sub></MathText>, <MathText>α<sub>g</sub></MathText>는 각각 중심, 공분산, 불투명도입니다.</p>
+            <div className={s.eq}>
+              <MathText>d(p) = ∑<sub>g</sub> α<sub>g</sub> exp(−½ (p − μ<sub>g</sub>)<sup>T</sup> Σ<sub>g</sub><sup>−1</sup> (p − μ<sub>g</sub>))</MathText>
+              <small>Eq. 1</small>
+            </div>
+            <p>
+              이상적인 경우에는 가장 가까운 납작한 가우시안 <MathText>g<sup>*</sup></MathText> 하나가 밀도를 좌우합니다. 그 중심에서 가장 짧은 축 방향으로 떨어진 거리와 축의 표준편차 <MathText>s<sub>g*</sub></MathText>로 이상적인 밀도 <MathText>d̄</MathText>를 나타낼 수 있습니다.
+            </p>
+            <div className={s.eq}>
+              <MathText>d̄(p) = exp(−⟨p − μ<sub>g*</sub>, n<sub>g*</sub>⟩<sup>2</sup> / (2s<sub>g*</sub><sup>2</sup>))</MathText>
+              <small>Eq. 5</small>
+            </div>
+            <p>
+              이 식을 거리로 풀고 실제 밀도 <MathText>d(p)</MathText>를 넣으면 <MathText>f(p)</MathText>를 얻습니다. 논문 정오표의 식도 실제 밀도를 사용합니다.
+            </p>
+            <div className={s.eq}>
+              <MathText>f(p) = ±s<sub>g*</sub> √(−2 ln d(p))</MathText>
+              <small>Eq. 7</small>
+            </div>
+            <p>
+              예를 들어 표준편차가 0.01인 가우시안의 중심에서 법선 방향으로 0.015 떨어진 점을 보면, 불투명도가 1일 때 거리는 0.0150이고 0.5일 때는 0.0191입니다. 같은 점도 불투명도가 낮으면 밀도로 계산한 거리가 커질 수 있습니다.
+            </p>
+          </details>
+          <details>
+            <summary>학습 일정과 구현</summary>
             <ul>
-              <li><strong>정오표</strong>: arXiv 3판(v3)의 정오표(Erratum)는 이전 판이 Eq. 7에 d̄를 잘못 적었다고 바로잡았다. 정규화 항에 들어가는 함수는 실제 밀도 d로 계산한 f다.</li>
-              <li><strong>밀도 비교 방식</strong>: 원문은 먼저 |d(p) − d̄(p)|를 손실에 더하는 방법도 가우시안을 표면에 잘 맞춘다고 쓴다. 그리고 거리로 비교하는 Eq. 8이 더 낫다고 쓴다(Sec. 4.1).</li>
-              <li><strong>점 뽑기</strong>: 점 p는 각 가우시안의 분포 N(μ<sub>g</sub>, Σ<sub>g</sub>)에서 뽑는다(Eq. 9). 원문은 이렇게 뽑은 점이 R의 기울기가 큰 곳일 가능성이 높다고 설명한다.</li>
-              <li><strong>법선 항</strong>: 원문은 f의 기울기 방향 ∇f / ‖∇f‖와 n<sub>g*</sub>의 차이를 제곱해 벌점으로 주는 항 R<sub>Norm</sub>도 더한다(Eq. 10).</li>
-              <li><strong>이웃</strong>: 계산을 줄이려고, 가우시안 g에서 뽑은 점의 밀도는 g에 가장 가까운 가우시안 16개만 더해 구한다. 이웃 목록은 500회마다 다시 구한다(Sec. 5.1).</li>
-              <li><strong>부호</strong>: 원문은 f와 f̂의 부호를 어떻게 맞추는지 적지 않는다.</li>
-              <li>
-                <strong>공식 코드</strong>: 우리가 확인한 <code>dn_consistency</code> 코드의 정규화 계산은 원문 Eq. 8과 다르다.
-                <ul>
-                  <li><code>dn_consistency</code>는 팀 보고서가 적은 우리 팀 실험의 기본 설정이다. 공식 저장소 README의 업데이트 기록은 이 설정을 2024년 9월 18일에 추가했다고 적는다. 이 설정은 <code>density</code> 방식 정규화에, 렌더링한 깊이맵에서 구한 법선과 가우시안이 렌더링한 법선을 맞추는 손실(깊이-법선 손실, 가중치 0.05)을 더한다.</li>
-                  <li><code>density</code> 방식은 Eq. 8처럼 거리 f와 f̂를 비교하지 않는다. 대신 실제 밀도 d를 목표 밀도 exp(−f̂²/(2β²))에 맞춘다. β는 이웃 가우시안 16개의 가장 작은 크기를 평균한 값이다. <span className={s.tag}>우리 해석</span>이 방식은 원문 Sec. 4.1이 먼저 언급한 |d − d̄| 비교에 가깝다.</li>
-                  <li><code>dn_consistency</code> 코드는 f̂를 깊이맵 차이 대신 점을 뽑은 가우시안의 법선 방향 거리 (p − μ<sub>g</sub>)·n<sub>g</sub>로 계산한다(<code>use_projection_as_estimation = True</code>).</li>
-                  <li>README는 원문 결과를 물체 중심 장면에 <code>density</code>, 배경이 복잡한 장면에 <code>sdf</code> 정규화로 얻었다고 적는다. <code>sdf</code> 방식의 코드는 우리가 확인하지 않았다.</li>
-                  <li>학습 일정은 원문과 같은 순서다. 따로 학습한 3DGS 체크포인트를 불러온 뒤 반복 번호를 7,000부터 센다. 엔트로피 손실은 7,001–8,999회에 더하고, 9,000회 뒤 불투명도 0.5 미만 가우시안을 지운 다음, 정규화 손실과 깊이-법선 손실을 9,001회부터 더한다.</li>
-                </ul>
-              </li>
+              <li>기본 3DGS를 7,000회 학습하고, 불투명도를 0 또는 1 쪽으로 유도하는 손실을 2,000회 적용합니다. 불투명도 0.5 미만인 가우시안을 제거한 뒤 표면 정렬 정규화를 6,000회 적용합니다.</li>
+              <li>학습 중 밀도는 표본을 뽑은 가우시안의 가까운 이웃 16개로 계산합니다. 논문은 거리 함수의 기울기 방향을 가우시안의 법선에 맞추는 항도 사용합니다.</li>
+              <li>공식 코드의 <code>dn_consistency</code> 설정은 밀도 비교와 깊이·법선 일관성 손실을 사용합니다. 이 설정에서 밀도 비교의 목표는 가우시안의 법선 방향 거리로 계산합니다.</li>
             </ul>
           </details>
 
-          <h4>직접 계산해 보기: 불투명도가 거리 f를 바꾸는 정도 <span className={s.tag}>우리가 만든 수치 예</span></h4>
+          <h3 className={s.methodTarget} id="mesh-extraction" tabIndex={-1}>메시 추출</h3>
           <p>
-            가장 작은 크기가 s = 0.01인 납작한 가우시안 하나만 있다고 하자. 중심 μ에서 법선 n 방향으로 0.015 떨어진 점 p = μ + 0.015·n을 본다.
-            이 점은 법선 위에 있으므로 평면 방향 항이 0이다. 지수 안의 값은 −0.015² / (2 · 0.01²) = −0.000225 / 0.0002 = −1.125다.
+            각 카메라의 렌더링 깊이에서 출발해, 밀도가 일정한 표면인 등위면의 점을 찾습니다. 깊이맵에 기록된 점을 등위면으로 옮기면 메시의 잡음이 줄고 세부가 더 잘 드러납니다.
           </p>
-          <div className="paper-table">
-            <table>
-              <thead><tr><th>경우</th><th>d(p)</th><th>−2 ln d(p)</th><th>f(p) = s · √(−2 ln d)</th><th>중심 평면까지 거리 0.015와 비교</th></tr></thead>
-              <tbody>
-                <tr><td>α = 1</td><td>e<sup>−1.125</sup> ≈ 0.325</td><td>2 × 1.125 = 2.25</td><td>0.01 × √2.25 = 0.01 × 1.5 = 0.0150</td><td>같다</td></tr>
-                <tr><td>α = 0.5</td><td>0.5 × e<sup>−1.125</sup> ≈ 0.162</td><td>2.25 + 2 ln 2 ≈ 2.25 + 1.39 = 3.64</td><td>0.01 × √3.64 ≈ 0.01 × 1.91 = 0.0191</td><td>약 27% 길다</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            가우시안 하나의 법선 위에서는, 불투명도가 1이면 밀도에서 거리를 정확히 되찾는다. 불투명도가 1보다 작으면 같은 점이 더 멀리 있다고 계산된다.
-            법선에서 옆으로 비켜난 점에서는 평면 방향 항이 더해져, 불투명도가 1이어도 f가 중심 평면까지 거리보다 길다. 가우시안이 납작할수록 이 차이는 작다.
-          </p>
-          <details>
-            <summary>자세히: 가우시안이 여럿일 때</summary>
-            <p>
-              <span className={s.tag}>우리 추론</span>실제 학습에서 d는 이웃 가우시안 16개의 합이다. 이웃이 겹치면 d가 커져서 f는 중심 평면까지 거리보다 짧아진다.
-              d가 1보다 크면 √ 안이 음수가 되어 f를 정의할 수 없다. 원문은 d &gt; 1인 경우를 다루지 않는다. 공식 코드는 거리(sdf)를 계산할 때 밀도를 1로 잘라 쓰므로, 이 경우 f가 0이 된다.
-            </p>
-          </details>
-
-          <h3>메시 추출 (Sec. 4.2)</h3>
-          <p>SuGaR는 Marching Cubes처럼 3D 격자를 훑지 않는다. 학습 카메라의 깊이맵에서 출발해 등위면 위의 점을 찾는다.</p>
           <Fig
             src="/assets/spa-int/paper/fig6.jpg"
-            alt="원문 Fig. 6: 시선 위에서 등위면 점을 찾는 방법과 그 효과"
-            caption={<><b>원문 Fig. 6.</b> 왼쪽: 분홍 점은 깊이맵의 점 p, 분홍 선은 시선, 초록 눈금은 탐색 구간 ±3σ다. 진한 노란 원판은 렌더링한 깊이의 자리, 옅은 노란 타원체는 가우시안이다. 가운데 장은 깊이 점을 그대로 쓴 메시, 오른쪽 장은 등위면 위로 옮긴 점으로 만든 메시다. 각 장의 작은 빨간 상자 안을 오른쪽 아래에 확대했다. 원문은 렌더링한 깊이맵이 정확하지 않아서, 깊이 점을 그대로 쓰면 대개 잡음이 많고 세부가 빠진다고 적는다.</>}
+            width={1000}
+            height={455}
+            alt="왼쪽은 깊이 주변의 등위면 탐색, 가운데는 깊이점으로 만든 메시, 오른쪽은 등위면 점으로 만든 메시"
+            caption={<><b>Fig. 6.</b> 왼쪽의 초록 눈금은 시선 위 탐색 범위입니다. 깊이점을 그대로 사용한 가운데보다, 등위면의 점을 사용한 오른쪽에서 표면의 굴곡과 작은 구조가 더 선명합니다.</>}
           />
           <ol>
-            <li>학습 카메라마다, 표면 정렬 정규화를 마친 가우시안으로 렌더링한 깊이맵에서 픽셀을 무작위로 고른다. 그 픽셀을 렌더링 깊이만큼 3D로 되돌린 점을 p, 카메라에서 그 픽셀로 향하는 방향을 v라 한다.</li>
-            <li>시선을 따라 점 p + t·v를 여러 개 뽑는다. t는 [−3σ<sub>g</sub>(v), 3σ<sub>g</sub>(v)] 범위에서 고른다. σ<sub>g</sub>(v)는 가우시안 g를 시선 방향 v로 잰 표준편차이고, 이 범위는 그 방향으로 본 g의 99.7% 신뢰 구간이다. 원문은 이 g를 어떻게 고르는지, 시선마다 점을 몇 개 뽑는지 밝히지 않는다.</li>
-            <li>뽑은 점마다 밀도 d를 계산한다.</li>
-            <li>뽑은 점 가운데 밀도가 λ보다 작은 점과 큰 점이 있으면, 그 사이에 등위면이 있다. 선형 보간으로 밀도가 λ가 되는 점을 구한다(보간이므로 실제 밀도는 λ에 가깝다). 그런 점이 여러 개면 카메라에 가장 가까운 점을 쓴다.</li>
-            <li>등위면 점의 법선은 밀도의 기울기 방향 ∇d / ‖∇d‖로 둔다. 이 방향은 밀도가 커지는 쪽이라, 앞면에서는 물체 안쪽을 향한다. 원문은 Poisson 재구성에 넣을 때 부호를 뒤집는지 적지 않는다.</li>
-            <li>모은 점과 법선으로 Poisson 재구성(depth 10)을 해서 메시를 만든다. Poisson 재구성은 법선이 달린 점들에서 물체 안팎을 가르는 함수를 구하고, 그 경계를 메시로 뽑는 표준 방법이다. depth 10이면 한 축을 최대 2¹⁰ = 1,024칸으로 나누는 옥트리(octree)를 쓴다.</li>
-            <li>quadric error 단순화로 꼭짓점 수를 줄인다(Sec. 5.1). quadric error 단순화는 모양이 가장 덜 바뀌는 변부터 하나씩 합쳐 꼭짓점을 줄이는 방법이다. 원문은 꼭짓점 100만 개 또는 20만 개로 줄인 메시를 보고한다(Table 3, Fig. 9).</li>
+            <li><strong>깊이 주변 샘플링.</strong> 학습 시점에서 렌더링한 픽셀 깊이의 앞뒤 <MathText>±3σ</MathText> 구간을 시선을 따라 샘플링합니다. <MathText>σ</MathText>는 시선 방향의 표준편차입니다.</li>
+            <li><strong>등위면 교점 찾기.</strong> 밀도가 기준값을 사이에 두고 바뀌는 구간을 선형 보간합니다. 교점이 여러 개면 카메라에 가장 가까운 점을 고르고, 밀도 기울기의 방향으로 법선을 구합니다.</li>
+            <li><strong>메시 만들기.</strong> 여러 시점의 점과 법선을 모아 Poisson 재구성을 적용하고, 꼭짓점을 줄여 메시를 단순화합니다.</li>
           </ol>
-          <p>보충 자료 Sec. 8에 따르면 Poisson 재구성은 두 번 한다. 학습 카메라들을 감싸는 상자 안의 점(전경)과 바깥의 점(배경)을 따로 재구성한다.</p>
-
-          <h4>등위면 값 λ = 0.3의 의미 <span className={s.tag}>우리가 만든 수치 예</span></h4>
-          <p>
-            불투명도가 α(&gt; λ)인 가우시안 하나만 보면, 밀도가 λ인 곳은 세 축 크기를 모두 √(2 ln(α/λ))배 한 타원체다.
-            식 α · exp(−x² / (2s²)) = λ를 x에 대해 풀면 x = s · √(2 ln(α/λ))이기 때문이다. 가우시안이 납작하면 중심 근처의 이 타원체는 중심 평면 양쪽의 두 면처럼 보인다.
-          </p>
-          <Fig
-            caption={<><b>설명 그림 (우리가 그림).</b> 가우시안 하나의 밀도를 법선 방향으로 자른 단면이다. 곡선이 λ = 0.3 선과 만나는 곳이 등위면이다. 속 빈 원은 카메라 반대쪽 교점이라 추출에 쓰지 않는다. 화살표 길이는 중심 평면에서 추출되는 점까지의 거리다. 이 거리를 추출 간격이라 부른다.</>}
-          >
-            <DensityProfile />
-          </Fig>
-          <ul>
-            <li>추출은 시선 위에서 카메라에 가장 가까운 등위면 점을 쓴다(Sec. 4.2). 그림의 추출 간격은 시선이 가우시안 중심 근처를 법선과 나란히 지날 때의 값이다(우리 계산). 시선이 중심에서 평면 방향으로 멀어질수록 추출 간격은 줄어든다(우리 계산).</li>
-            <li>실제 장면에서는 이웃 가우시안이 겹치고 불투명도가 1이 아니어서 추출 간격이 달라진다. 원문은 추출 간격을 재지 않는다. 결합 정제에서 꼭짓점이 다시 움직이므로, 최종 메시에 그대로 남는다고 볼 수도 없다.</li>
-            <li>s가 0에 가까워지면 추출 간격도 0에 가까워진다. 원문도 가우시안이 완전히 납작하면 모든 등위면이 중심 평면으로 모인다고 쓴다(Sec. 4.1).</li>
-          </ul>
           <details>
-            <summary>자세히: 불투명도가 λ보다 작은 가우시안</summary>
+            <summary>구현 세부 · 등위면 값 <MathText>λ = 0.3</MathText></summary>
             <p>
-              가우시안 하나의 밀도는 중심에서 가장 크고, 그 값은 불투명도 α다. 그래서 α ≤ 0.3이면 그 가우시안만으로는 밀도가 0.3을 넘지 못한다.
-              주변 가우시안의 밀도가 더해지지 않으면, 그 가우시안을 지나는 시선에서는 등위면 점이 생기지 않는다.
-              원문의 학습 일정은 정규화 학습 전에 불투명도 0.5 미만 가우시안을 지운다. 그 뒤 6,000회 동안 가우시안을 새로 더하는지는 원문에 없다. 공식 <code>dn_consistency</code> 코드는 학습된 3DGS에서 시작하면 가우시안을 새로 더하지 않는다.
-              더하지 않는다면, 불투명도 0.3 이하 가우시안은 지운 뒤 불투명도가 내려간 경우에만 생긴다(우리 추론).
+              기본값 0.3은 등위면을 고르는 밀도 기준입니다. 가우시안 하나를 법선 방향으로 자르면 아래처럼 밀도 곡선과 기준선이 만납니다.
             </p>
+            <Fig narrow caption="카메라 쪽 교점을 사용합니다. 가우시안이 얇아질수록 교점은 중심 평면에 가까워집니다.">
+              <DensityProfile />
+            </Fig>
+            <p>Poisson 재구성은 깊이 10에서 전경과 배경에 각각 적용합니다. 논문은 꼭짓점을 약 100만 또는 20만 개로 단순화한 결과를 제시합니다.</p>
           </details>
 
-          <h3>결합 정제 (Sec. 4.3, 보충 자료 Sec. 7–8)</h3>
-          <p>메시를 얻은 뒤, 메시 삼각형마다 납작한 가우시안을 새로 만든다.</p>
-          <Fig
-            narrow
-            src="/assets/spa-int/paper/fig7.jpg"
-            alt="원문 Fig. 7: 삼각형에 붙인 가우시안과 결합 정제 전후의 메시"
-            caption={<><b>원문 Fig. 7의 왼쪽 도식.</b> 삼각형 하나에 붙인 납작한 가우시안(빨간 원판)과 삼각형의 법선(파란 화살표)이다.</>}
-          />
-          <ul>
-            <li>원문은 메시의 삼각형 수에 따라 삼각형당 가우시안 수를 달리한다. 삼각형이 적은 메시에는 삼각형당 가우시안을 더 많이 붙인다(Fig. 7, Sec. 5.4). 원문은 공정한 비교를 위해서라고만 적고, 실제 가우시안 수는 밝히지 않는다. 각 가우시안의 무게중심 좌표는 미리 정해 둔다. 무게중심 좌표는 삼각형 안의 점을 세 꼭짓점의 가중 평균으로 나타내는 세 가중치(합이 1)다. 가우시안의 중심을 이 좌표로 꼭짓점에서 계산하므로, 꼭짓점이 움직이면 가우시안도 함께 움직인다. &ldquo;직접 따라가는 예제&rdquo; 절의 우리 실행은 삼각형당 6개다.</li>
-            <li>가우시안의 크기는 삼각형 평면 안의 두 방향만 학습한다. 원문은 나머지 방향을 &ldquo;얇게&rdquo; 둔다고만 쓴다. &ldquo;직접 따라가는 예제&rdquo; 절의 실행에서 공식 코드가 내보낸 파일에서는 그 방향이 삼각형의 법선이고, 크기는 모든 가우시안에서 같은 아주 작은 값(장면 좌표 단위로 약 1.3 × 10⁻⁶)이다. 이 값은 학습하지 않는 고정값이다.</li>
-            <li>회전은 삼각형 평면 안에서 법선을 축으로 도는 각도 하나만 학습한다.</li>
-            <li>불투명도와 구면 조화 계수도 학습한다. 메시 꼭짓점 위치도 함께 최적화한다.</li>
-            <li>렌더링은 원래 3DGS의 래스터라이저로 한다. 래스터라이저는 가우시안을 화면에 투영해 앞에서부터 색을 겹쳐 그리는 GPU 코드다.</li>
-          </ul>
-          <p>정제를 마친 메시는 일반 메시 편집 도구로 고칠 수 있다(Fig. 1). 메시를 옮기거나 돌리면 가우시안의 중심과 회전은 삼각형 기준으로 저장돼 있으므로 그대로 따라간다.</p>
-          <details>
-            <summary>자세히: 회전, 메시 법선 일관성 항, 편집 규칙</summary>
-            <ul>
-              <li><strong>좌표축</strong>: 삼각형마다 그 삼각형에서 계산하는 좌표축이 있다. 첫째 축은 삼각형의 법선, 둘째 축은 미리 정한 한 변의 방향, 셋째 축은 법선과 그 변 방향의 외적이다. 이 좌표축은 현재 꼭짓점 위치에서 매번 다시 계산되므로, 꼭짓점이 움직이면 함께 돈다.</li>
-              <li><strong>회전</strong>: 학습하는 두 실수 x, y를 복소수 x + iy로 보고, √(x² + y²)로 나눈 값을 (cos θ, sin θ)로 쓴다. 좌표축을 법선 둘레로 θ만큼 돌린 것이 가우시안의 3D 회전이다. 원문 보충 자료의 식은 분모를 |x² + y²|로 적었지만, 회전이 되려면 √(x² + y²)여야 한다(우리 판단).</li>
-              <li><strong>메시 법선 일관성 항</strong>: 정제 중에는 메시 면에 대한 normal consistency 항도 더한다. 원문은 이 항을 정의하지 않는다. 보통 이 이름은 변을 공유하는 이웃 면의 법선이 비슷해지도록 하는 항을 뜻한다. 원문은 이 항이 렌더링 품질 지표(PSNR·SSIM·LPIPS)에는 영향이 없고, 표면을 조금 더 매끄럽게 만든다고 쓴다(보충 자료 Sec. 8).</li>
-              <li><strong>편집</strong>: 삼각형 크기가 바뀌면 가우시안 크기도 고쳐야 한다. 원문 구현은 편집 전후 삼각형 변 길이 평균의 비율을 크기에 곱한다(보충 자료 Sec. 7).</li>
-            </ul>
-          </details>
+          <h3 className={s.methodTarget} id="joint-refinement" tabIndex={-1}>결합 정제</h3>
+          <div className={s.refinementLayout}>
+            <div>
+              <p>
+                메시의 각 삼각형에 납작한 가우시안을 붙여 렌더링합니다. 학습할 때 꼭짓점 위치와 가우시안의 색·불투명도·평면 안 모양을 함께 조정합니다.
+              </p>
+              <p>
+                가우시안 위치를 삼각형의 꼭짓점 기준으로 저장하므로, 편집 도구에서 메시를 움직이면 가우시안도 함께 움직입니다.
+              </p>
+            </div>
+            <Fig
+              src="/assets/spa-int/paper/fig7.jpg"
+              width={409}
+              height={394}
+              alt="삼각형에 붙인 납작한 가우시안과 삼각형의 법선을 나타낸 그림"
+              caption={<><b>Fig. 7 왼쪽.</b> 빨간 원판은 삼각형에 붙인 가우시안, 파란 화살표는 법선입니다.</>}
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -13,7 +13,7 @@ import Contribution from './_sections/Contribution';
 export const metadata: Metadata = {
   title: 'SuGaR — 공간지능특론 프로젝트 페이지 (MediaAI)',
   description:
-    'SuGaR(CVPR 2024)가 3D Gaussian Splatting에서 메시를 얻는 방법과, 투명 물체에서 그 메시가 어떻게 되는지 확인한 실험. ECE7128 공간지능특론 기말 프로젝트.',
+    'SuGaR(CVPR 2024)의 메시 추출 방법과 투명 물체 복원 실험을 소개합니다. ECE7128 공간지능특론 프로젝트입니다.',
 };
 
 /* Proposal 영상과 발표 자료 링크가 정해지면 아래 두 값만 바꾸면 된다. */
@@ -50,8 +50,7 @@ export default function Page() {
             <p className="banner-authors">Antoine Guédon, Vincent Lepetit</p>
             <p className="banner-affil">LIGM, École des Ponts, Univ Gustave Eiffel, CNRS, France</p>
             <p className="banner-desc">
-              SuGaR는 3D Gaussian Splatting을 학습할 때 가우시안이 장면 표면 위에 납작하게 놓이도록 손실 항을 더하고,
-              가우시안 밀도의 등위면 위에서 뽑은 점으로 Poisson 재구성을 해서 편집할 수 있는 삼각형 메시를 만든다.
+              SuGaR는 3D 가우시안을 장면 표면에 정렬해 편집 가능한 삼각형 메시를 만듭니다. 이 페이지에서는 그 방법과 투명 물체에 적용한 결과를 소개합니다.
             </p>
             <dl className="banner-meta">
               <dt>Venue</dt><dd>CVPR 2024, pp. 5354–5363</dd>
@@ -87,7 +86,7 @@ export default function Page() {
               aria-label="Dr. Johnson 장면의 SuGaR 메시를 회색 음영에서 텍스처로 바꿔 보여 주는 영상"
             />
             <p className={s.teaserCap}>
-              우리 팀이 공식 SuGaR 코드로 DeepBlending 데이터셋의 Dr. Johnson 장면을 학습해 얻은 메시다. 처음에는 회색 음영으로, 이어서 SuGaR가 내보낸 텍스처를 입혀 보여 준다. Dr. Johnson은 원문이 렌더링 품질 평가에 쓴 장면 중 하나다.
+              DeepBlending의 Dr. Johnson 장면입니다. SuGaR로 얻은 메시를 회색 음영과 텍스처로 번갈아 보여 줍니다.
             </p>
           </div>
         </div>
@@ -98,7 +97,6 @@ export default function Page() {
           <a key={id} href={`#${id}`}>{label}</a>
         ))}
       </nav>
-      <p className={s.basis}>이 페이지가 인용하는 원문의 절·식·그림·표 번호(Sec., Eq., Fig., Table)는 arXiv 3판(v3, 2023-12-02) 기준이다.</p>
 
       <Problem />
       <Method />
@@ -114,8 +112,8 @@ export default function Page() {
           <div className={s.prose}>
             <h2>참고 자료</h2>
             <ol className={s.refs}>
-              <li>A. Guédon, V. Lepetit. SuGaR: Surface-Aligned Gaussian Splatting for Efficient 3D Mesh Reconstruction and High-Quality Mesh Rendering. CVPR 2024, pp. 5354–5363. <a href="https://doi.org/10.1109/CVPR52733.2024.00512">doi:10.1109/CVPR52733.2024.00512</a>, <a href="https://arxiv.org/abs/2311.12775">arXiv:2311.12775</a> (v3).</li>
-              <li>SuGaR 공식 코드. <a href="https://github.com/Anttwo/SuGaR">github.com/Anttwo/SuGaR</a>. 팀 보고서가 투명 물체 실험의 기본 설정으로 적은 <code>dn_consistency</code>, <code>low_poly</code>, <code>short</code>의 설명은 저장소 README를 따랐다.</li>
+              <li>A. Guédon, V. Lepetit. SuGaR: Surface-Aligned Gaussian Splatting for Efficient 3D Mesh Reconstruction and High-Quality Mesh Rendering. CVPR 2024, pp. 5354–5363. <a href="https://doi.org/10.1109/CVPR52733.2024.00512">doi:10.1109/CVPR52733.2024.00512</a>, <a href="https://arxiv.org/abs/2311.12775v3">arXiv:2311.12775v3</a>.</li>
+              <li>SuGaR 공식 코드. <a href="https://github.com/Anttwo/SuGaR">github.com/Anttwo/SuGaR</a>.</li>
               <li>B. Kerbl, G. Kopanas, T. Leimkühler, G. Drettakis. 3D Gaussian Splatting for Real-Time Radiance Field Rendering. ACM TOG (SIGGRAPH) 2023.</li>
               <li>M. Kazhdan, M. Bolitho, H. Hoppe. Poisson Surface Reconstruction. Eurographics SGP 2006.</li>
               <li>P. Hedman et al. Deep Blending for Free-Viewpoint Image-Based Rendering. ACM TOG (SIGGRAPH Asia) 2018. 티저의 Dr. Johnson 장면.</li>

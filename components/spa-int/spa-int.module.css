@@ -149,7 +149,7 @@
 .sceneTitle strong { color: var(--color-text); }
 
 /* ---------- 본문 ---------- */
-.prose { max-width: 820px; margin: 0 auto; line-height: 1.8; }
+.prose { max-width: 820px; margin: 0 auto; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
 .prose h3 { text-align: left !important; }
 .prose h4 { font-size: 1rem; font-weight: 600; margin: 28px 0 10px; }
 .eyebrow {
@@ -163,13 +163,14 @@
 }
 .lead { color: var(--color-muted); }
 
+.math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif; }
+.math sub, .math sup { line-height: 0; }
 .eq {
   margin: 14px 0 18px;
   padding: 12px 16px;
   border-left: 3px solid var(--color-accent);
   background: var(--color-code-bg);
   border-radius: 0 10px 10px 0;
-  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
   font-size: 1.04rem;
   overflow-x: auto;
   white-space: nowrap;
@@ -187,20 +188,7 @@
 .box > :last-child { margin-bottom: 0; }
 .boxTitle { font-weight: 600; margin: 0 0 10px; }
 .question { border-left: 4px solid var(--color-accent); }
-.answer { background: var(--color-accent-soft); }
-.caution { font-size: 0.88rem; color: var(--color-muted); }
-
-.tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  letter-spacing: .04em;
-  padding: 1px 8px;
-  margin-right: 6px;
-  border-radius: 999px;
-  border: 1px solid var(--color-rule);
-  color: var(--color-muted);
-  vertical-align: 1px;
-}
+.answer { background: var(--color-accent-soft); scroll-margin-top: 24px; }
 
 .claim {
   margin: 18px 0;
@@ -209,12 +197,12 @@
   border-radius: var(--radius);
   background: var(--color-card-bg);
 }
-.claim h4 { margin-top: 0; }
+.prose .claim h3 { margin: 0 0 10px; font-size: 1rem; }
+.prose .claim > :last-child { margin-bottom: 0; }
 .claim dl { display: grid; grid-template-columns: 92px 1fr; gap: 8px 14px; margin: 0; font-size: 0.92rem; }
 .claim dt { font-weight: 600; color: var(--color-text); }
 .claim dd { margin: 0; color: var(--color-text); }
 .claim dd ul { margin: 0; }
-.judge { color: var(--color-accent); }
 
 .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
 .option {
@@ -263,7 +251,6 @@
   color: var(--color-muted);
 }
 .toc a:hover { color: var(--color-text); border-color: var(--color-accent); text-decoration: none; }
-.basis { text-align: center; font-size: 0.78rem; color: var(--color-muted); margin: 6px 0 0; }
 .prose details { margin: 14px 0; border: 1px solid var(--color-rule); border-radius: 10px; padding: 10px 14px; background: var(--color-card-bg); }
 .prose summary { cursor: pointer; font-weight: 600; color: var(--color-text); }
 .prose details[open] summary { margin-bottom: 10px; }
@@ -287,8 +274,6 @@
 /* ---------- 주장 블록 (표·그림이 먼저, 설명이 아래) ---------- */
 .claim > ul { margin: 6px 0 0; font-size: 0.93rem; }
 .claim > ul li { margin-bottom: 4px; }
-.verdict { margin: 10px 0 0; font-size: 0.93rem; }
-.verdict b { color: var(--color-accent); margin-right: 6px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .pair img { display: block; width: 100%; height: auto; }
 .pair span { display: block; text-align: center; font-size: 0.8rem; color: #666; margin-bottom: 4px; }
@@ -423,8 +408,81 @@
   .blockNext { right: 4px; }
 }
 
-/* ---------- 문제 한 문장 / 사전 지식 상자 ---------- */
+/* ---------- 문제 요약과 방법 단계 ---------- */
 .lead2 { font-size: 1.06rem; line-height: 1.7; padding: 12px 16px; border-left: 3px solid var(--color-accent); background: var(--color-accent-soft); border-radius: 0 10px 10px 0; }
+.methodSteps { margin: 16px 0 20px; }
+.methodSteps ol {
+  display: flex;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.methodSteps li { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.methodSteps a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  color: var(--color-text);
+  background: var(--color-card-bg);
+  font-size: 0.91rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.methodSteps a:hover, .methodSteps a:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  text-decoration: none;
+}
+.methodSteps a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.methodSteps a svg { width: 20px; height: 20px; flex: 0 0 20px; color: var(--color-accent); }
+.methodSteps a small { color: var(--color-muted); font-weight: 400; }
+.methodArrow { color: var(--color-muted); }
+.methodTarget { scroll-margin-top: 24px; }
+
 .prose details.prelim { border-left: 3px solid var(--color-accent); }
-.prose details.prelim summary { font-weight: 600; }
-.prose details.prelim summary span { font-weight: 400; color: var(--color-muted); font-size: 0.88rem; margin-left: 6px; }
+.prelimGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 4px; }
+.prelimCard {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.prelimCard svg { display: block; width: 100%; height: 86px; background: #fff; border-radius: 6px; }
+.prelimCard figcaption { margin-top: 8px; }
+.prelimCard strong { display: block; color: var(--color-text); margin-bottom: 3px; }
+
+.refinementLayout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 224px); align-items: start; gap: 24px; }
+.refinementLayout .fig { max-width: 224px; margin: 0 auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .methodSteps a:is(:hover, :focus-visible) svg { animation: methodIcon .27s ease-out; }
+  @keyframes methodIcon {
+    45% { transform: translateY(-2px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.methodSteps) { scroll-behavior: auto; }
+}
+
+@media (max-width: 640px) {
+  .methodSteps ol { flex-direction: column; }
+  .methodSteps a { justify-content: flex-start; }
+  .methodArrow { display: none; }
+  .refinementLayout { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+@media (max-width: 420px) {
+  .prelimGrid { grid-template-columns: minmax(0, 1fr); }
+}

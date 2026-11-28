@@ -41,3 +41,29 @@ export function IcoSlides() {
     </svg>
   );
 }
+
+export function IcoSurfaceAlign() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 15l9 5 9-5-9-5z" />
+      <path d="M3 10l9 5 9-5-9-5z" />
+    </svg>
+  );
+}
+
+export function IcoMesh() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M12 4 3 20h18L12 4ZM7.5 12h9l-4.5 8-4.5-8Z" />
+    </svg>
+  );
+}
+
+export function IcoRefine() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3c0 5-2 7-7 7 5 0 7 2 7 7 0-5 2-7 7-7-5 0-7-2-7-7Z" />
+      <path d="M19 15v6m-3-3h6M5 3v4M3 5h4" />
+    </svg>
+  );
+}

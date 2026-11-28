@@ -4,12 +4,16 @@ import s from './spa-int.module.css';
 export default function Fig({
   src,
   alt,
+  width,
+  height,
   caption,
   narrow,
   children,
 }: {
   src?: string;
   alt?: string;
+  width?: number;
+  height?: number;
   caption: React.ReactNode;
   narrow?: boolean;
   children?: React.ReactNode;
@@ -19,7 +23,7 @@ export default function Fig({
       <div className={s.figBody}>
         {src ? (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={src} alt={alt ?? ''} loading="lazy" />
+          <img src={src} alt={alt ?? ''} width={width} height={height} loading="lazy" />
         ) : (
           children
         )}
