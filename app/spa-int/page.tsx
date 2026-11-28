@@ -89,7 +89,7 @@ export default function Page() {
               aria-label="Dr. Johnson 장면의 SuGaR 메시를 회색 음영에서 텍스처로 바꿔 보여 주는 영상"
             />
             <p className={s.teaserCap}>
-              DeepBlending의 Dr. Johnson 장면입니다. SuGaR로 얻은 메시를 회색 음영과 텍스처로 번갈아 보여 줍니다.
+              <strong>DeepBlending의 Dr. Johnson 장면.</strong> SuGaR로 얻은 메시를 회색 음영과 텍스처로 번갈아 보여 줍니다.
             </p>
           </div>
         </div>

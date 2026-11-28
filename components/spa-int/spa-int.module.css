@@ -188,7 +188,7 @@
   box-shadow: var(--shadow);
 }
 .box > :last-child { margin-bottom: 0; }
-.boxTitle { font-weight: 600; margin: 0 0 10px; }
+.box > .boxTitle { font-weight: 600; margin: 0 0 10px; }
 .question { border-left: 4px solid var(--color-accent); }
 .answer { background: var(--color-accent-soft); scroll-margin-top: 24px; }
 
