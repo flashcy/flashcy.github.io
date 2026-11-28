@@ -32,8 +32,8 @@ export default function Question() {
             </Fig>
             <ul>
               <li><strong>빛의 출처.</strong> 유리 구슬에 보이는 색은 어디에서 온 빛일까요?</li>
-              <li><strong>가우시안의 색.</strong> 불투명도가 높은 가우시안으로 시점마다 달라지는 유리의 색을 어떻게 표현할까요?</li>
-              <li><strong>깊이맵.</strong> 유리 구슬이 보이는 픽셀에서 렌더링한 깊이는 어디를 가리킬까요?</li>
+              <li><strong>가우시안의 색.</strong> 보는 각도가 바뀔 때마다 구슬 너머 무늬가 달라집니다. 색 타원체로 그 모습을 어떻게 표현할까요?</li>
+              <li><strong>깊이맵.</strong> 구슬이 보이는 픽셀의 거리는 구슬의 겉면을 가리킬까요, 구슬 너머 배경을 가리킬까요?</li>
             </ul>
             <p><a href="#answer">실험에서 확인한 답 보기</a></p>
           </div>

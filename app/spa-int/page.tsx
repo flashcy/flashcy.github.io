@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BibTeX from '@/components/BibTeX';
 import { IcoPaper, IcoLink, IcoGithub, IcoExternal, IcoVideo, IcoSlides } from '@/components/spa-int/Icons';
+import ReadingToc from '@/components/spa-int/ReadingToc';
 import s from '@/components/spa-int/spa-int.module.css';
 import Problem from './_sections/Problem';
 import Method from './_sections/Method';
@@ -33,25 +34,27 @@ const TOC = [
   ['review', '검토와 한계'],
   ['contribution', '팀원별 기여'],
   ['references', '참고 자료'],
-];
+] as const;
 
 export default function Page() {
   return (
     <>
       <style>{STANDALONE_CSS}</style>
       {/* ============ BANNER ============ */}
-      <section className="proj-banner">
-        <div className="banner-inner">
-          <div className="banner-copy">
+      <section className={`proj-banner ${s.banner}`}>
+        <div className={`banner-inner ${s.bannerLayout}`}>
+          <header className={s.bannerHeading}>
             <p className="banner-eyebrow">Course Project — ECE7128 공간지능특론 · 논문 발표</p>
             <h1 className="banner-title">
               SuGaR: Surface-Aligned Gaussian Splatting for Efficient 3D Mesh Reconstruction and High-Quality Mesh Rendering
             </h1>
-            <p className="banner-authors">Antoine Guédon, Vincent Lepetit</p>
-            <p className="banner-affil">LIGM, École des Ponts, Univ Gustave Eiffel, CNRS, France</p>
-            <p className="banner-desc">
-              SuGaR는 3D 가우시안을 장면 표면에 정렬해 편집 가능한 삼각형 메시를 만듭니다. 이 페이지에서는 그 방법과 투명 물체에 적용한 결과를 소개합니다.
-            </p>
+            <div className={s.bannerByline}>
+              <p className="banner-authors">Antoine Guédon, Vincent Lepetit</p>
+              <p className="banner-affil">LIGM, École des Ponts, Univ Gustave Eiffel, CNRS, France</p>
+            </div>
+          </header>
+
+          <div className={s.bannerResources}>
             <dl className="banner-meta">
               <dt>Venue</dt><dd>CVPR 2024, pp. 5354–5363</dd>
               <dt>DOI</dt><dd><a href="https://doi.org/10.1109/CVPR52733.2024.00512">10.1109/CVPR52733.2024.00512</a></dd>
@@ -92,11 +95,12 @@ export default function Page() {
         </div>
       </section>
 
-      <nav className={s.toc} aria-label="이 페이지의 절">
+      <nav id="spa-int-toc" className={s.toc} aria-label="페이지 목차">
         {TOC.map(([id, label]) => (
           <a key={id} href={`#${id}`}>{label}</a>
         ))}
       </nav>
+      <ReadingToc entries={TOC} topNavId="spa-int-toc" />
 
       <Problem />
       <Method />

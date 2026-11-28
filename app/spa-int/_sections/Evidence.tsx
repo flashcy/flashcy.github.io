@@ -20,7 +20,7 @@ export default function Evidence() {
         <div className={s.prose}>
           <span className={s.eyebrow}>04 · Claims &amp; Evidence</span>
           <h2>주장과 실험 근거</h2>
-          <p>평가 시점에서 렌더링한 이미지와 정답 이미지를 비교합니다. PSNR과 SSIM은 높을수록, 지각적 이미지 차이를 나타내는 LPIPS는 낮을수록 좋습니다.</p>
+          <p>3D 모델에서 그린 이미지가 같은 각도의 실제 사진과 얼마나 비슷한지 비교합니다. PSNR은 픽셀 값의 차이, SSIM은 이미지 구조의 유사성, LPIPS는 사람이 느끼는 시각적 차이에 가까운 지표입니다. 표의 화살표가 더 좋은 방향을 나타냅니다.</p>
 
           <Claim title="추출 방법에 따른 렌더링 품질">
             <p>같은 표면 정렬 정규화에서 꼭짓점을 약 100만 개로 맞추고 추출 방법을 비교합니다. SuGaR는 시험한 세 등위면 값 모두에서 두 비교 방법보다 앞섭니다. 기본값에서 PSNR은 24.87 dB로 Marching Cubes의 23.91 dB, 가우시안 중심을 사용한 Poisson 재구성의 23.76 dB보다 높습니다.</p>
@@ -65,7 +65,7 @@ export default function Evidence() {
           </Claim>
 
           <Claim title="메시에 붙인 가우시안과 UV 텍스처">
-            <p>메시에 붙인 가우시안의 PSNR이 UV 텍스처보다 꼭짓점 100만 개에서는 3.27 dB, 20만 개에서는 2.80 dB 높습니다.</p>
+            <p>메시 표면에 2D 이미지를 입히는 UV 텍스처와 비교했습니다. 메시에 가우시안을 붙인 쪽의 PSNR이 꼭짓점 100만 개에서는 3.27 dB, 20만 개에서는 2.80 dB 높았습니다.</p>
             <Fig
               narrow
               src={`${P}/table3.png`}

@@ -14,10 +14,8 @@ export type CompareScene = {
   title: string;
   video: string;
   poster: string;
-  videoNote?: string;
   base: string;
   camera: { target: number[]; dist: number; pitchDeg: number; yawDeg: number; minDist: number; maxDist: number };
-  stats?: string;
 };
 
 const DEG = Math.PI / 180;
@@ -104,26 +102,28 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
       </div>
 
       <div className={s.folderBody}>
-        <button type="button" className={`mv-arrow ${s.blockPrev}`} aria-label="이전 장면" onClick={() => go(idx - 1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" /></svg>
-        </button>
-        <button type="button" className={`mv-arrow ${s.blockNext}`} aria-label="다음 장면" onClick={() => go(idx + 1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" /></svg>
-        </button>
-        <div className={s.videoWrap}>
-          <video
-            ref={videoRef}
-            className={s.sceneVideo}
-            src={sc.video}
-            poster={sc.poster}
-            muted
-            loop
-            playsInline
-            autoPlay
-            preload="metadata"
-            aria-label={`${sc.title} 원래 장면 영상`}
-          />
-          <span className="mv-badge">입력 장면</span>
+        <div className={s.videoRow}>
+          <button type="button" className={`mv-arrow ${s.blockPrev}`} aria-label="이전 장면" onClick={() => go(idx - 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" /></svg>
+          </button>
+          <button type="button" className={`mv-arrow ${s.blockNext}`} aria-label="다음 장면" onClick={() => go(idx + 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" /></svg>
+          </button>
+          <div className={s.videoWrap}>
+            <video
+              ref={videoRef}
+              className={s.sceneVideo}
+              src={sc.video}
+              poster={sc.poster}
+              muted
+              loop
+              playsInline
+              autoPlay
+              preload="metadata"
+              aria-label={`${sc.title} 원래 장면 영상`}
+            />
+            <span className="mv-badge">입력 장면</span>
+          </div>
         </div>
 
         <div className={s.splitStage}>
@@ -141,7 +141,7 @@ export default function CompareViewer({ scenes }: { scenes: CompareScene[] }) {
             <span id="spa-surface-label">메시 표면</span>
             <div className={s.seg} role="radiogroup" aria-labelledby="spa-surface-label">
               {[
-                { on: true, label: '텍스처' },
+                { on: true, label: '색 입힘' },
                 { on: false, label: '회색' },
               ].map((o) => (
                 <button

@@ -1,8 +1,27 @@
 /* spa-int(SuGaR 프로젝트 페이지) 전용 스타일.
    팔레트는 globals.css 의 --color-* 변수를 그대로 쓴다. */
 
+/* ---------- 배너 ---------- */
+.banner .bannerLayout {
+  max-width: 1240px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  column-gap: clamp(28px, 5vw, 68px);
+  row-gap: 28px;
+}
+.bannerHeading { grid-column: 1 / -1; min-width: 0; }
+.bannerByline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.bannerByline :global(.banner-authors), .bannerByline :global(.banner-affil) { margin: 0; }
+.bannerResources :global(.banner-meta) { border-top: 0; padding-top: 0; margin-bottom: 18px; }
+.bannerResources :global(.banner-links) { padding-top: 16px; row-gap: 9px; }
+.banner .bannerLayout :global(.banner-media) { aspect-ratio: 16 / 9; }
+
+@media (max-width: 700px) {
+  .banner .bannerLayout { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+}
+
 /* ---------- 단계 전환 뷰어 ---------- */
-.stageViewer { margin: 28px 0 8px; }
+.stageViewer { margin: 28px auto 8px; }
 .stageViewer :global(.mv-stage) { aspect-ratio: 16 / 9; }
 
 .stageBar {
@@ -41,16 +60,8 @@
   color: var(--color-on-accent);
 }
 .stageArrow { color: var(--color-muted); font-size: 1.05rem; }
-.stageNote {
-  min-height: 3em;
-  margin: 10px 0 0;
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
 /* ---------- 개선 전·후 비교 뷰어 ---------- */
-.compare { margin: 28px 0 8px; outline: none; }
+.compare { margin: 28px auto 8px; outline: none; }
 .compare:focus-visible { box-shadow: 0 0 0 3px var(--color-accent-soft); border-radius: var(--radius); }
 
 .folderTabs {
@@ -97,13 +108,6 @@
   background: #111;
 }
 .sceneVideo { width: 100%; height: 100%; object-fit: contain; display: block; }
-.videoNote {
-  margin: 8px 0 16px;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--color-muted);
-}
-
 .splitStage {
   position: relative;
   aspect-ratio: 2 / 1;
@@ -145,11 +149,9 @@
 .pill:hover { color: var(--color-text); border-color: var(--color-accent); }
 .pill.isOn { background: var(--color-accent-soft); color: var(--color-text); border-color: var(--color-accent); }
 .count { margin-left: 8px; font-size: 0.8rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.sceneTitle { margin: 10px 0 0; font-size: 0.88rem; color: var(--color-muted); }
-.sceneTitle strong { color: var(--color-text); }
-
 /* ---------- 본문 ---------- */
-.prose { max-width: 820px; margin: 0 auto; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+.prose, .stageViewer, .compare { max-width: 820px; }
+.prose { margin: 0 auto; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
 .prose h3 { text-align: left !important; }
 .prose h4 { font-size: 1rem; font-weight: 600; margin: 28px 0 10px; }
 .eyebrow {
@@ -241,16 +243,94 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px 8px;
-  padding: 18px var(--page-pad) 4px;
+  padding: 18px var(--page-pad);
 }
 .toc a {
+  position: relative;
+  isolation: isolate;
   font-size: 0.84rem;
-  padding: 5px 12px;
-  border: 1px solid var(--color-rule);
-  border-radius: 999px;
+  padding: 6px 11px;
   color: var(--color-muted);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .18s ease, transform .18s ease;
 }
-.toc a:hover { color: var(--color-text); border-color: var(--color-accent); text-decoration: none; }
+.toc a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--color-rule);
+  border-radius: 9px;
+  background: var(--color-accent-soft);
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toc a:focus-visible { color: var(--color-text); outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 9px; }
+.toc a:focus-visible::before { opacity: 1; transform: scale(1); }
+@media (hover: hover) {
+  .toc a:hover { color: var(--color-text); transform: scale(1.06); text-decoration: none; }
+  .toc a:hover::before { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc a, .toc a::before { transition: none; }
+  .toc a:hover, .toc a::before { transform: none; }
+}
+
+.readingToc {
+  position: fixed;
+  z-index: 30;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  font-size: 0.84rem;
+}
+.readingToc summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 6px 10px;
+  list-style: none;
+  border: 1px solid var(--color-rule);
+  border-radius: 9px;
+  background: var(--color-card-bg);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.readingToc summary::-webkit-details-marker { display: none; }
+.readingToc summary svg { width: 16px; height: 16px; }
+.readingToc nav {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: min(220px, calc(100vw - 32px));
+  max-height: min(60vh, 430px);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  background: var(--color-card-bg);
+  box-shadow: var(--shadow);
+}
+.readingToc nav a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+.readingToc summary:hover, .readingToc[open] summary,
+.readingToc nav a:hover, .readingToc nav a:focus-visible {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.readingToc summary:focus-visible, .readingToc nav a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
 .prose details { margin: 14px 0; border: 1px solid var(--color-rule); border-radius: 10px; padding: 10px 14px; background: var(--color-card-bg); }
 .prose summary { cursor: pointer; font-weight: 600; color: var(--color-text); }
 .prose details[open] summary { margin-bottom: 10px; }
@@ -344,12 +424,19 @@
 }
 .switchOn .knob { transform: translateX(18px); }
 .switch:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.stageNote { min-height: 1.6em; font-size: 0.95rem; color: var(--color-text); }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .trio img { display: block; width: 100%; height: auto; border-radius: 6px; }
 @media (max-width: 720px) { .trio { grid-template-columns: 1fr; } }
 .chevrons li { margin-left: -7px; }
 .chevrons li:first-child { margin-left: 0; }
+
+@media (max-width: 540px) {
+  .chevrons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .chevrons li { margin: 0; }
+  .chevrons li button,
+  .chevrons li:first-child button,
+  .chevrons li:last-child button { clip-path: none; border-radius: 6px; padding: 0 6px; }
+}
 
 /* ---------- 개선 방법 단계 그림 ---------- */
 .pipeline { display: flex; margin: 0; padding: 0; list-style: none; }
@@ -372,12 +459,12 @@
 .pipeline li.pipeShape span { color: #dbe6f5; }
 @media (max-width: 720px) { .pipeline { flex-direction: column; } .pipeline li, .pipeline li:first-child, .pipeline li:last-child { margin: 0 0 4px; clip-path: none; border-radius: 6px; } }
 
-/* ---------- 비교 뷰어: 같은 비율(16:9)의 세 화면, 블록 양옆 화살표, 표면 선택 ---------- */
-.folderBody { position: relative; }
-.videoWrap { width: calc(50% - 6px); aspect-ratio: 16 / 9; margin: 0 auto 12px; }
+/* ---------- 비교 뷰어: 같은 비율(16:9)의 세 화면, 장면 이동, 표면 선택 ---------- */
+.videoRow { position: relative; margin-bottom: 12px; }
+.videoWrap { width: calc(50% - 6px); aspect-ratio: 16 / 9; margin: 0 auto; }
 .splitStage { aspect-ratio: 32 / 9; }
-.blockPrev { left: -20px; z-index: 2; }
-.blockNext { right: -20px; z-index: 2; }
+.blockPrev { left: 4px; z-index: 2; }
+.blockNext { right: 4px; z-index: 2; }
 .surfaceCtl { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; color: var(--color-muted); }
 .seg {
   display: inline-flex;
@@ -404,8 +491,6 @@
 @media (max-width: 720px) {
   .videoWrap { width: 100%; }
   .splitStage { aspect-ratio: 16 / 9; }
-  .blockPrev { left: 4px; }
-  .blockNext { right: 4px; }
 }
 
 /* ---------- 문제 요약과 방법 단계 ---------- */
