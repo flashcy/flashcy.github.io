@@ -253,8 +253,10 @@
   color: var(--color-muted);
   white-space: nowrap;
   text-decoration: none;
-  transition: color .18s ease, transform .18s ease;
+  transition: color .18s ease;
 }
+/* 글자에 transform을 걸면 전환 중에는 흐릿하게 늘어났다가 끝날 때 선명하게 다시 그려지며 튄다.
+   그래서 크기 변화는 글자 뒤의 바탕(::before)에만 준다. */
 .toc a::before {
   content: '';
   position: absolute;
@@ -270,12 +272,12 @@
 .toc a:focus-visible { color: var(--color-text); outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 9px; }
 .toc a:focus-visible::before { opacity: 1; transform: scale(1); }
 @media (hover: hover) {
-  .toc a:hover { color: var(--color-text); transform: scale(1.06); text-decoration: none; }
+  .toc a:hover { color: var(--color-text); text-decoration: none; }
   .toc a:hover::before { opacity: 1; transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .toc a, .toc a::before { transition: none; }
-  .toc a:hover, .toc a::before { transform: none; }
+  .toc a::before { transform: none; }
 }
 
 .readingToc {
