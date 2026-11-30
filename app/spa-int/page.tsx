@@ -89,7 +89,7 @@ export default function Page() {
               aria-label="Dr. Johnson 장면의 SuGaR 메시를 회색 음영에서 텍스처로 바꿔 보여 주는 영상"
             />
             <p className={s.teaserCap}>
-              <strong>DeepBlending의 Dr. Johnson 장면.</strong> SuGaR로 얻은 메시를 회색 음영과 텍스처로 번갈아 보여 줍니다.
+              <strong><a href="#ref-deepblending">DeepBlending</a>의 Dr. Johnson 장면.</strong> SuGaR로 얻은 메시를 회색 음영과 텍스처로 번갈아 보여 줍니다.
             </p>
           </div>
         </div>
@@ -120,11 +120,11 @@ export default function Page() {
               <li>SuGaR 공식 코드. <a href="https://github.com/Anttwo/SuGaR">github.com/Anttwo/SuGaR</a>.</li>
               <li>B. Kerbl, G. Kopanas, T. Leimkühler, G. Drettakis. 3D Gaussian Splatting for Real-Time Radiance Field Rendering. ACM TOG (SIGGRAPH) 2023.</li>
               <li>M. Kazhdan, M. Bolitho, H. Hoppe. Poisson Surface Reconstruction. Eurographics SGP 2006.</li>
-              <li>P. Hedman et al. Deep Blending for Free-Viewpoint Image-Based Rendering. ACM TOG (SIGGRAPH Asia) 2018. 티저의 Dr. Johnson 장면.</li>
-              <li>A. Karami, S. Rigon, G. Mazzacca, Z. Yan, F. Remondino. NeRFBK: A High-Quality Benchmark for NeRF-Based 3D Reconstruction. <a href="https://arxiv.org/abs/2306.06300">arXiv:2306.06300</a>, 2023. 와인잔 장면.</li>
+              <li id="ref-deepblending">P. Hedman et al. Deep Blending for Free-Viewpoint Image-Based Rendering. ACM TOG (SIGGRAPH Asia) 2018. 티저의 Dr. Johnson 장면.</li>
+              <li id="ref-nerfbk">A. Karami, S. Rigon, G. Mazzacca, Z. Yan, F. Remondino. NeRFBK: A High-Quality Benchmark for NeRF-Based 3D Reconstruction. <a href="https://arxiv.org/abs/2306.06300">arXiv:2306.06300</a>, 2023. 와인잔 장면.</li>
               <li>N. Carion et al. SAM 3: Segment Anything with Concepts. <a href="https://arxiv.org/abs/2511.16719">arXiv:2511.16719</a>, 2025. 와인잔 마스크.</li>
               <li>A. Laurentini. The Visual Hull Concept for Silhouette-Based Image Understanding. IEEE TPAMI 16(2), 1994.</li>
-              <li>합성 장면 에셋: <a href="https://polyhaven.com">Poly Haven</a>의 HDRI·모델·텍스처(CC0), Stanford Bunny(<a href="https://graphics.stanford.edu/data/3Dscanrep/">Stanford 3D Scanning Repository</a>, Turk &amp; Levoy, SIGGRAPH 1994).</li>
+              <li id="ref-assets">합성 장면 에셋: <a href="https://polyhaven.com">Poly Haven</a>의 HDRI·모델·텍스처(CC0), Stanford Bunny(<a href="https://graphics.stanford.edu/data/3Dscanrep/">Stanford 3D Scanning Repository</a>, Turk &amp; Levoy, SIGGRAPH 1994).</li>
             </ol>
 
             <h3>BibTeX (원 논문)</h3>

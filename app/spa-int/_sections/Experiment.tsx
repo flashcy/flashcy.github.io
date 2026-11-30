@@ -47,8 +47,8 @@ export default function Experiment() {
           <h3>실험 구성</h3>
           <p>같은 자리에 불투명 구와 유리 구슬을 번갈아 놓고, 각 입력에서 얻은 메시를 정답 구와 비교했습니다. 실제 와인잔에서도 개선 전후의 모습을 확인했습니다.</p>
           <ul>
-            <li><strong>합성 장면.</strong> 정원·실내·도심·체크무늬 방에 지름 10 cm인 구와 Stanford Bunny를 배치했습니다. 각 장면에서 구의 위치와 형상을 고정하고 재질을 바꿨습니다. 조건 A는 불투명 구, 조건 B는 굴절률 1.5인 유리 구슬입니다.</li>
-            <li><strong>실제 장면.</strong> NeRFBK 와인잔 사진 100장을 사용했습니다.</li>
+            <li><strong>합성 장면.</strong> 정원·실내·도심·체크무늬 방에 지름 10 cm인 구와 <a href="#ref-assets">Stanford Bunny</a>를 배치했습니다. 각 장면에서 구의 위치와 형상을 고정하고 재질을 바꿨습니다. 조건 A는 불투명 구, 조건 B는 굴절률 1.5인 유리 구슬입니다.</li>
+            <li><strong>실제 장면.</strong> <a href="#ref-nerfbk">NeRFBK</a> 와인잔 사진 100장을 사용했습니다.</li>
           </ul>
 
           <h3>개선 방법</h3>

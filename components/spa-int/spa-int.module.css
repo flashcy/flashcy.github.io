@@ -229,7 +229,9 @@
 .contrib dd { margin: 0; }
 
 .refs { font-size: 0.88rem; line-height: 1.65; padding-left: 1.4em; }
-.refs li { margin-bottom: 6px; }
+.refs li { margin-bottom: 6px; scroll-margin-top: 30vh; border-radius: 6px; transition: background .4s ease; }
+/* 본문의 데이터셋 이름을 누르면 해당 참고 자료 항목으로 이동하고, 그 항목을 잠시 강조한다. */
+.refs li:target { background: var(--color-accent-soft); box-shadow: 0 0 0 6px var(--color-accent-soft); }
 
 @media (max-width: 720px) {
   .options, .figRow { grid-template-columns: 1fr; }
