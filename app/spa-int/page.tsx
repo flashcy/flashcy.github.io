@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 /* Proposal 영상과 발표 자료 링크가 정해지면 아래 두 값만 바꾸면 된다. */
-const PROPOSAL_VIDEO_URL = '';
+const PROPOSAL_VIDEO_URL = 'https://youtu.be/03o1lZfPHXU';
 const SLIDES_URL = '';
 
 /* 이 페이지는 사이트의 다른 내용과 이어지지 않는 단독 페이지로 둔다.
