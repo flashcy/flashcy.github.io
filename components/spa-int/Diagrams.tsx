@@ -220,7 +220,7 @@ export function SphereMetricsLegend() {
       <li><i style={{ background: RED }} />정답 구 표면보다 τ를 넘게 안쪽인 메시 점</li>
       <li><i style={{ background: MUTED }} />정답 구 표면보다 τ를 넘게 바깥쪽인 메시 점</li>
       <li><i className={s.legendSquare} />τ 안에 메시 점이 하나도 없는 정답 구 표면 점</li>
-      <li><i className={s.legendRing} />구 둘레 밖의 메시 점 (정확도·안쪽 면 비율에서 뺌)</li>
+      <li><i className={s.legendRing} />구 둘레 밖의 메시 점 (메시 점에서 정답 구까지 재는 계산에서 뺌)</li>
     </ul>
   );
 }
