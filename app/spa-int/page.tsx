@@ -123,7 +123,6 @@ export default function Page() {
               <li id="ref-deepblending">P. Hedman et al. Deep Blending for Free-Viewpoint Image-Based Rendering. ACM TOG (SIGGRAPH Asia) 2018. 티저의 Dr. Johnson 장면.</li>
               <li id="ref-tnt">A. Knapitsch, J. Park, Q.-Y. Zhou, V. Koltun. Tanks and Temples: Benchmarking Large-Scale Scene Reconstruction. ACM TOG 36(4), 2017. F1 계산 방식(이 논문은 F-score라고 부름).</li>
               <li id="ref-dtu">R. Jensen, A. Dahl, G. Vogiatzis, E. Tola, H. Aanæs. Large Scale Multi-view Stereopsis Evaluation. CVPR 2014. CD 계산 방식.</li>
-              <li id="ref-2dgs">B. Huang, Z. Yu, A. Chen, A. Geiger, S. Gao. 2D Gaussian Splatting for Geometrically Accurate Radiance Fields. SIGGRAPH 2024. <a href="https://arxiv.org/abs/2403.17888">arXiv:2403.17888</a>.</li>
               <li id="ref-nerfbk">A. Karami, S. Rigon, G. Mazzacca, Z. Yan, F. Remondino. NeRFBK: A High-Quality Benchmark for NeRF-Based 3D Reconstruction. <a href="https://arxiv.org/abs/2306.06300">arXiv:2306.06300</a>, 2023. 와인잔 장면.</li>
               <li>N. Carion et al. SAM 3: Segment Anything with Concepts. <a href="https://arxiv.org/abs/2511.16719">arXiv:2511.16719</a>, 2025. 와인잔 마스크.</li>
               <li>A. Laurentini. The Visual Hull Concept for Silhouette-Based Image Understanding. IEEE TPAMI 16(2), 1994.</li>
