@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 /* Proposal 영상과 발표 자료 링크가 정해지면 아래 두 값만 바꾸면 된다. */
 const PROPOSAL_VIDEO_URL = 'https://youtu.be/03o1lZfPHXU';
-const SLIDES_URL = '';
+const SLIDES_URL = '/assets/spa-int/slides/SuGaR_MediaAI_slides.pdf';
 
 /* 이 페이지는 사이트의 다른 내용과 이어지지 않는 단독 페이지로 둔다.
    공용 레이아웃(app/layout.tsx)은 건드리지 않고, 이 페이지에서만 상단 내비게이션을 숨긴다. */
@@ -73,7 +73,7 @@ export default function Page() {
               <IcoVideo />
               {PROPOSAL_VIDEO_URL ? <a href={PROPOSAL_VIDEO_URL}>Proposal 영상</a> : <span className={s.lead}>Proposal 영상 (링크 준비 중)</span>}
               <IcoSlides />
-              {SLIDES_URL ? <a href={SLIDES_URL}>발표 자료</a> : <span className={s.lead}>발표 자료 (링크 준비 중)</span>}
+              {SLIDES_URL ? <a href={SLIDES_URL} target="_blank" rel="noopener">발표 자료 (PDF)</a> : <span className={s.lead}>발표 자료 (링크 준비 중)</span>}
             </div>
           </div>
 
