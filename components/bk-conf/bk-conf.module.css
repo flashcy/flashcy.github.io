@@ -205,7 +205,7 @@ thead + .group .first td, thead + .group .rail { border-top: 0; }
 .cIf { white-space: nowrap; }
 .cIf small { margin-left: 2px; font-size: .7rem; font-weight: 500; color: var(--color-muted); }
 .cPaper, .cAbs, .cPeriod { white-space: nowrap; }
-.cellLabel { display: none; }
+.cellLabel, .narrow { display: none; }           /* 열 이름이 보이지 않는 좁은 화면에서만 쓰는 말 */
 
 .empty { margin: 0; padding: 56px 0; text-align: center; color: var(--color-muted); }
 .empty .reset { margin-left: 4px; }
@@ -251,7 +251,11 @@ thead + .group .first td, thead + .group .rail { border-top: 0; }
   .cPlace { grid-area: place; }
   .cAbs, .cField, .cPeriod, .cPlace { font-size: .84rem; }
   .cAbs { white-space: normal; }                  /* '확장초록'처럼 긴 말만 다음 줄로 넘긴다 */
-  .cAbs .note { display: inline-block; margin-left: 6px; }
+  .narrow { display: inline; }
+  .row .note {                                    /* '잠정' 같은 말이 '마감'에 이어 읽히지 않게 배지로 */
+    display: inline-block; margin-left: 6px; padding: 0 4px; font-size: .66rem; line-height: 1.45; font-weight: 600;
+    border: 1px solid color-mix(in srgb, var(--color-muted) 55%, transparent); border-radius: 4px; vertical-align: .1em;
+  }
   .cPlace .sub { display: inline; margin-left: 6px; }
   .cellLabel { display: inline; margin-right: 6px; font-size: .74rem; font-weight: 400; color: var(--color-muted); }
 }
@@ -266,14 +270,21 @@ thead + .group .first td, thead + .group .rail { border-top: 0; }
   .chip { flex: none; }
   .sortRow { gap: 0 14px; margin-top: 6px; }
   .railIn { font-size: 1.25rem; }
-  .row { grid-template: "paper bk" "name name" "field abs" "period place" / minmax(0, 1.06fr) minmax(0, 1fr); gap: 3px 6px; padding: 10px 6px; }
-  .cAbs, .cField, .cPeriod, .cPlace { font-size: .8rem; }
-  .cAbs .note, .row .est { margin-left: 4px; }
-  .cellLabel { margin-right: 4px; }
-}
 
-@media (max-width: 380px) {
-  .row { grid-template-columns: minmax(max-content, 1.06fr) minmax(0, 1fr); }
+  /* 한 줄에 하나씩: Paper 마감(오른쪽에 IF) / Abstract 마감 / 학회명 / 분야 / 개최지 (개최 기간) 행사장 */
+  .row { display: flex; flex-wrap: wrap; gap: 3px 6px; padding: 11px 8px; }
+  .cPaper { order: 1; flex: 1 1 auto; }
+  .cIf { order: 2; }
+  .cAbs { order: 3; flex: 0 0 100%; }
+  .cName { order: 4; flex: 0 0 100%; }
+  .cField { order: 5; flex: 0 0 100%; }
+  .cPlace { display: contents; }                  /* 개최지와 행사장 사이에 기간을 끼운다 */
+  .city { order: 6; }
+  .cPeriod { order: 7; }
+  .cPlace .sub { order: 8; margin-left: 0; }
+  .cPeriod::before { content: "("; }
+  .cPeriod::after { content: ")"; }
+  .cPeriod .sub { display: inline; margin-left: 4px; }
 }
 
 /* 화면이 낮으면(가로로 든 휴대폰) 고정 영역이 목록을 가리므로 고정을 푼다 */

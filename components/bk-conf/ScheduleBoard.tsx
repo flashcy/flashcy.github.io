@@ -110,7 +110,7 @@ function DateCell({ d, base, strong }: { d: MaybeDeadline; base?: string | null;
         {otherYear && <span className={s.yr}>{d.date.slice(0, 4)}.</span>}
         {md(d.date)}
       </time>
-      <span className={s.wd}>{weekday(d.date)}</span>
+      <span className={s.wd}>{weekday(d.date)}<span className={s.narrow}> 마감</span></span>
       {d.est && <Est />}
       {d.note && <span className={s.note}>{d.note}</span>}
     </>
@@ -150,7 +150,10 @@ function ConfRow({ r, terms, alt, rail }: { r: Row; terms: string[]; alt: boolea
         {r.period.extra && <span className={s.sub}>+ {r.period.extra.join('–')}</span>}
       </td>
       <td className={r.place.tba ? `${s.cPlace} ${s.muted}` : s.cPlace}>
-        <Mark text={r.place.main} terms={terms} />
+        <span className={s.city}>
+          {r.place.main === '미발표' && <span className={s.narrow}>개최지 </span>}
+          <Mark text={r.place.main} terms={terms} />
+        </span>
         {r.place.sub && <span className={s.sub}><Mark text={r.place.sub} terms={terms} /></span>}
       </td>
     </tr>
@@ -304,7 +307,7 @@ export default function ScheduleBoard({ asOf, fields, rows, files }: Props) {
       <footer className={s.foot}>
         <p>
           <b>없음</b> 별도 Abstract 마감 없음 · <b>없음*</b> 전회 기준으로 없음 · <b>미공지 / 미발표</b> 공식 발표 전 ·{' '}
-          <b>예상</b> 전회 일정으로 추정한 날짜 · <b>잠정</b> 공식 발표가 아직 확정되지 않은 날짜
+          <b>예상</b> 공식 발표 전이라 전회 일정으로 추정한 날짜 · <b>잠정</b> 공식 사이트에 나왔지만 바뀔 수 있는 날짜
         </p>
         <p>마감 시각과 시간대(AoE 등)는 각 학회 CFP에서 확인하세요. 연도가 붙은 Abstract 날짜는 Paper 마감과 해가 다릅니다.</p>
         <p>BK 인정 IF가 oral과 spotlight로 나뉜 학회는 oral 값으로 정렬합니다.</p>
