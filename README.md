@@ -62,6 +62,7 @@ python scripts/bk-conf/build.py           # schedule.json + A1 포스터 PDF 생
 
 - 엑셀만 바꾸고 스크립트를 돌리지 않으면 `npm run build` 가 멈추고 이유를 알려 준다.
 - `schedule.json` 은 직접 고치지 않는다.
+- `CCF 등급` 칸에는 A, B, C 또는 `-`(중국컴퓨터학회 추천 목록에 없음)만 쓴다. 어느 판을 썼는지와 근거는 `scripts/bk-conf/targets.json` 에 있다.
 - 추정 날짜는 셀 표시 형식의 `(예상일)` 로 구분한다. 기존 셀의 서식을 복사해 쓰면 된다.
 - 처음 받은 엑셀·포스터·BK 인정 목록은 `public/assets/bk-conf/original/` 에 그대로 있다.
 - Python 패키지 `openpyxl` 과 Chrome(또는 Edge)이 필요하다. 포스터 글꼴 Pretendard(OFL)는 저장소에 들어 있다.

@@ -9,7 +9,7 @@
       현재 엑셀의 서식을 그대로 써서 public/assets/bk-conf/BK_IF_학회_제출일정_YYYYMMDD.xlsx 를 새로 만든다.
       현재 엑셀과 original/ 의 원본은 고치지 않는다.
 
-대상 학회, 분야, 인정 IF 는 targets.json 에 있다. 조사 결과의 형식은 스킬의 조사 지침에 있다.
+대상 학회, 분야, 인정 IF, CCF 등급은 targets.json 에 있다. 조사 결과의 형식은 스킬의 조사 지침에 있다.
 """
 import argparse, copy, datetime as dt, json, re, sys
 from pathlib import Path
@@ -152,7 +152,10 @@ def write(args):
         raise build.SheetError(f'{dst.name} 이 이미 있습니다. 손으로 고친 내용이 없는지 확인한 뒤 --force 를 붙이세요.')
     wb = openpyxl.load_workbook(src)
     ws = wb.worksheets[0]
-    model = [copy.copy(ws.cell(4, c)._style) for c in range(1, 10)]
+    if [c.value for c in ws[3][:len(build.HEADERS)]] != build.HEADERS:
+        raise build.SheetError(f'{src.name}: 열 이름이 build.py 의 HEADERS 와 다릅니다.')
+    ABS, DUE, PER = (build.COL[h] for h in ('Abstract 제출일', 'Paper 제출일', '학회 기간'))
+    model = [copy.copy(ws.cell(4, c)._style) for c in range(1, len(build.HEADERS) + 1)]
     height = ws.row_dimensions[4].height
     last = 3 + len(entries)
     if ws.max_row > last:
@@ -161,7 +164,7 @@ def write(args):
         r, t = 4 + i, TARGETS[e['name']]
         a, p = e['abstract'], e['paper']
         day = lambda d: dt.datetime.fromisoformat(d['date'])
-        values = [t['field'], label(e), t['if'],
+        values = [t['field'], label(e), t['if'], t['ccf'] or build.CCF_NONE,
                   day(a) if a.get('date') else ABSTRACT[a['status']],
                   day(p) if p.get('date') else build.ROLLING,
                   period_text(e['period']), place_text(e['place']), t['fullName'], '\n'.join(e['sources'][:3])]
@@ -172,13 +175,13 @@ def write(args):
             cell.value = v
             cell.number_format = 'General'
             fill = base
-            if c == 4 and a.get('date'):
+            if c == ABS and a.get('date'):
                 cell.number_format = date_format(a)
                 fill = EST_DEADLINE if a['status'] == 'estimated' else base
-            if c == 5 and p.get('date'):
+            if c == DUE and p.get('date'):
                 cell.number_format = date_format(p)
                 fill = EST_DEADLINE if p['status'] == 'estimated' else base
-            if c == 6 and e['period']['status'] == 'estimated':
+            if c == PER and e['period']['status'] == 'estimated':
                 fill = EST_PERIOD
             cell.fill = PatternFill('solid', fgColor=fill)
         ws.row_dimensions[r].height = height

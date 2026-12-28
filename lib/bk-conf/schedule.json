@@ -2,7 +2,8 @@
  "asOf": "2026-12-28",
  "xlsx": "BK_IF_학회_제출일정_20261228.xlsx",
  "pdf": "BK_학회_제출일정_포스터_A1_20261228.pdf",
- "sha256": "2fa1f6f6160908d64dab482f2fe061f8af299958efd6033533d3eccd19ff3611",
+ "ccfEdition": "제7판(2026)",
+ "sha256": "e5dcb2437db330891d8e4303d479b0abcec90bd2fa28f4f3b3c6b812dc666385",
  "fields": [
   {
    "id": "vision",
@@ -44,6 +45,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -86,6 +88,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-01-04",
     "est": false,
@@ -129,6 +132,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-01-11",
     "est": false,
@@ -172,6 +176,7 @@
      "kind": "oral"
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-01-14",
     "est": false,
@@ -215,6 +220,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-01-19",
     "est": false,
@@ -256,6 +262,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-01-21",
     "est": false,
@@ -299,6 +306,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -342,6 +350,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -384,6 +393,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -426,6 +436,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": null,
     "est": false,
@@ -468,6 +479,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-02-02",
     "est": false,
@@ -512,6 +524,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -554,6 +567,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-02-11",
     "est": false,
@@ -597,6 +611,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": "2027-02-18",
     "est": false,
@@ -639,6 +654,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -682,6 +698,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": "2027-03-01",
     "est": false,
@@ -731,6 +748,7 @@
      "kind": "spotlight"
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-03-04",
     "est": false,
@@ -774,6 +792,7 @@
      "kind": null
     }
    ],
+   "ccf": null,
    "abstract": {
     "date": "2027-03-05",
     "est": false,
@@ -815,6 +834,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-03-06",
     "est": true,
@@ -858,6 +878,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-03-08",
     "est": false,
@@ -901,6 +922,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-03-21",
     "est": false,
@@ -944,6 +966,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-03-25",
     "est": true,
@@ -987,6 +1010,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-03-31",
     "est": false,
@@ -1028,6 +1052,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-04-06",
     "est": false,
@@ -1071,6 +1096,7 @@
      "kind": null
     }
    ],
+   "ccf": null,
    "abstract": {
     "date": "2026-12-04",
     "est": false,
@@ -1113,6 +1139,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -1155,6 +1182,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-04-12",
     "est": false,
@@ -1198,6 +1226,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -1241,6 +1270,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-04-23",
     "est": false,
@@ -1284,6 +1314,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-04-26",
     "est": false,
@@ -1327,6 +1358,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": null,
     "est": false,
@@ -1373,6 +1405,7 @@
      "kind": "spotlight"
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-05-04",
     "est": true,
@@ -1415,6 +1448,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": null,
     "est": false,
@@ -1457,6 +1491,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -1499,6 +1534,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-05-29",
     "est": true,
@@ -1541,6 +1577,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-06-01",
     "est": true,
@@ -1583,6 +1620,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-06-04",
     "est": true,
@@ -1625,6 +1663,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": "2027-06-17",
     "est": true,
@@ -1667,6 +1706,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-07-21",
     "est": true,
@@ -1709,6 +1749,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": null,
     "est": false,
@@ -1751,6 +1792,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-08-13",
     "est": true,
@@ -1793,6 +1835,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": null,
     "est": false,
@@ -1835,6 +1878,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-08-24",
     "est": true,
@@ -1876,6 +1920,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": null,
     "est": false,
@@ -1918,6 +1963,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": null,
     "est": false,
@@ -1961,6 +2007,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": null,
     "est": false,
@@ -2003,6 +2050,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-09-25",
     "est": true,
@@ -2045,6 +2093,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": "2027-09-29",
     "est": true,
@@ -2087,6 +2136,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-10-01",
     "est": true,
@@ -2128,6 +2178,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-10-29",
     "est": true,
@@ -2174,6 +2225,7 @@
      "kind": "spotlight"
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-11-10",
     "est": true,
@@ -2217,6 +2269,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": "2027-11-10",
     "est": true,
@@ -2259,6 +2312,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-11-25",
     "est": true,
@@ -2302,6 +2356,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-11-27",
     "est": true,
@@ -2344,6 +2399,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": null,
     "est": false,
@@ -2386,6 +2442,7 @@
      "kind": null
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2027-12-07",
     "est": true,
@@ -2429,6 +2486,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": null,
     "est": false,
@@ -2475,6 +2533,7 @@
      "kind": "spotlight"
     }
    ],
+   "ccf": "B",
    "abstract": {
     "date": "2028-02-26",
     "est": true,
@@ -2518,6 +2577,7 @@
      "kind": null
     }
    ],
+   "ccf": "C",
    "abstract": {
     "date": "2028-07-03",
     "est": true,
@@ -2560,6 +2620,7 @@
      "kind": null
     }
    ],
+   "ccf": "A",
    "abstract": {
     "date": null,
     "est": false,

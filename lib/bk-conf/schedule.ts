@@ -23,6 +23,8 @@ export type Row = {
   /** 첫 항목이 색을 정하고, 필터는 모든 항목을 본다 */
   cats: FieldId[];
   bk: { v: number; kind: string | null }[];
+  /** 중국컴퓨터학회(CCF) 추천 목록의 등급. 목록에 없으면 null */
+  ccf: 'A' | 'B' | 'C' | null;
   /** 날짜가 없으면 text 에 사정이 들어 있다 (Abstract: 없음, 미공지 등 / Paper: 상시 접수) */
   abstract: MaybeDeadline;
   paper: MaybeDeadline;
@@ -35,6 +37,8 @@ export type Schedule = {
   asOf: string;
   xlsx: string;
   pdf: string;
+  /** CCF 목록의 판 (예: 제7판(2026)) */
+  ccfEdition: string;
   sha256: string;
   fields: { id: FieldId; label: string }[];
   rows: Row[];

@@ -11,7 +11,7 @@ const SORTS: { key: SortKey; label: string; short: string }[] = [
   { key: 'paper', label: 'Paper 마감', short: 'Paper 마감' },
   { key: 'period', label: '학회 기간', short: '학회 기간' },
   { key: 'name', label: '학회 · 회차', short: '학회명' },
-  { key: 'bk', label: 'BK 인정 IF', short: 'BK IF' },
+  { key: 'bk', label: 'BK 인정 IF (CCF)', short: 'BK IF (CCF)' },
 ];
 const DEFAULT_SORT: Sort = { key: 'paper', desc: false };
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
@@ -142,6 +142,7 @@ function ConfRow({ r, terms, alt, rail }: { r: Row; terms: string[]; alt: boolea
         {r.bk.map((b, i) => (
           <span key={i} className={i ? s.if2 : s.if1}>{b.v}{b.kind && <small>{b.kind}</small>}</span>
         ))}
+        {r.ccf && <span className={s.ccf} title={`CCF 등급 ${r.ccf}`}>({r.ccf})</span>}
       </td>
       <td className={s.cPeriod}>
         <span className={s.yr}>{r.period.start.slice(0, 4)}</span>
@@ -161,11 +162,11 @@ function ConfRow({ r, terms, alt, rail }: { r: Row; terms: string[]; alt: boolea
 }
 
 /* ---------- 본체 ---------- */
-type Props = Pick<Schedule, 'asOf' | 'fields' | 'rows'> & {
+type Props = Pick<Schedule, 'asOf' | 'ccfEdition' | 'fields' | 'rows'> & {
   files: { label: string; href: string; download?: boolean }[];
 };
 
-export default function ScheduleBoard({ asOf, fields, rows, files }: Props) {
+export default function ScheduleBoard({ asOf, ccfEdition, fields, rows, files }: Props) {
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
   const [picked, setPicked] = useState<FieldId[]>([]);
   const [query, setQuery] = useState('');
@@ -310,7 +311,10 @@ export default function ScheduleBoard({ asOf, fields, rows, files }: Props) {
           <b>예상</b> 공식 발표 전이라 전회 일정으로 추정한 날짜 · <b>잠정</b> 공식 사이트에 나왔지만 바뀔 수 있는 날짜
         </p>
         <p>마감 시각과 시간대(AoE 등)는 각 학회 CFP에서 확인하세요. 연도가 붙은 Abstract 날짜는 Paper 마감과 해가 다릅니다.</p>
-        <p>BK 인정 IF가 oral과 spotlight로 나뉜 학회는 oral 값으로 정렬합니다.</p>
+        <p>
+          BK 인정 IF 옆 괄호는 중국컴퓨터학회(CCF) 추천 목록 {ccfEdition}의 등급입니다. 괄호가 없으면 목록에 없는 학회입니다.{' '}
+          정렬은 BK 인정 IF만 보며, oral과 spotlight로 나뉜 학회는 oral 값을 씁니다.
+        </p>
       </footer>
     </main>
   );

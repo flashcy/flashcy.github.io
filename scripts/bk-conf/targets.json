@@ -1,5 +1,7 @@
 {
  "rule": "BK21 4단계 CS 분야 우수 국제학술대회 목록 중 6개 분야(비전·의료영상, 그래픽스, 보안, 생성·AI, XR·인터랙션, LiDAR·로보틱스)에 드는 학회. 보안은 순수 암호학 학회를 빼고, CFP 주제에 AI가 있는 학회를 넣는다(2026-12-28 사용자 결정).",
+ "ccfEdition": "제7판(2026)",
+ "ccfRule": "중국컴퓨터학회(CCF) 추천 국제학술회의 목록의 등급. A, B, C 이고 목록에 없으면 null. 새 판이 정식으로 나왔을 때만 ccfEdition 과 함께 고친다. 지금은 제7판(2026년 3월 31일 발표, 4월 9일 정오)이며, 2026-12-28에 제7판 공시본 PDF와 ccfddl 자료를 대조했다.",
  "targets": [
   {
    "name": "SenSys",
@@ -7,6 +9,7 @@
     "BKCSA041"
    ],
    "if": 3,
+   "ccf": "B",
    "field": "LiDAR·센싱시스템",
    "fullName": "ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems"
   },
@@ -17,6 +20,7 @@
     "BKCSA086"
    ],
    "if": "oral 4 / spotlight 2",
+   "ccf": "A",
    "field": "비전",
    "fullName": "IEEE/CVF Conference on Computer Vision and Pattern Recognition"
   },
@@ -26,6 +30,7 @@
     "BKCSA021"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "보안",
    "fullName": "IEEE Symposium on Security and Privacy"
   },
@@ -35,6 +40,7 @@
     "BKCSA072"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "그래픽스·계산기하",
    "fullName": "International Symposium on Computational Geometry"
   },
@@ -44,6 +50,7 @@
     "BKCSA043"
    ],
    "if": 3,
+   "ccf": "B",
    "field": "LiDAR·센싱시스템",
    "fullName": "ACM International Conference on Mobile Systems, Applications, and Services"
   },
@@ -53,6 +60,7 @@
     "BKCSA135"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "보안",
    "fullName": "ACM Asia Conference on Computer and Communications Security"
   },
@@ -62,6 +70,7 @@
     "BKCSA168"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "보안",
    "fullName": "IFIP International Information Security and Privacy Conference"
   },
@@ -71,6 +80,7 @@
     "BKCSA096"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "보안",
    "fullName": "European Symposium on Research in Computer Security"
   },
@@ -80,6 +90,7 @@
     "BKCSA132"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "그래픽스·XR",
    "fullName": "ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games"
   },
@@ -89,6 +100,7 @@
     "BKCSA033"
    ],
    "if": 4,
+   "ccf": "B",
    "field": "생성·AI",
    "fullName": "International Joint Conference on Artificial Intelligence"
   },
@@ -98,6 +110,7 @@
     "BKCSA002"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "보안",
    "fullName": "ACM Conference on Computer and Communications Security"
   },
@@ -107,6 +120,7 @@
     "BKCSA024"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "그래픽스",
    "fullName": "International Conference on Computer Graphics and Interactive Techniques"
   },
@@ -116,6 +130,7 @@
     "BKCSA071"
    ],
    "if": 3,
+   "ccf": "A",
    "field": "보안",
    "fullName": "USENIX Security Symposium"
   },
@@ -125,6 +140,7 @@
     "BKCSA027"
    ],
    "if": "oral 4",
+   "ccf": "A",
    "field": "생성·머신러닝",
    "fullName": "International Conference on Machine Learning"
   },
@@ -134,6 +150,7 @@
     "BKCSA129"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "비전·멀티미디어",
    "fullName": "ACM International Conference on Multimedia Retrieval"
   },
@@ -143,6 +160,7 @@
     "BKCSA140"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "그래픽스",
    "fullName": "Eurographics Symposium on Geometry Processing"
   },
@@ -152,6 +170,7 @@
     "BKCSA057"
    ],
    "if": 3,
+   "ccf": "B",
    "field": "생성·확률모형",
    "fullName": "Conference on Uncertainty in Artificial Intelligence"
   },
@@ -161,6 +180,7 @@
     "BKCSA179"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "의료영상",
    "fullName": "International Conference on Medical Image Computing and Computer-Assisted Intervention"
   },
@@ -170,6 +190,7 @@
     "BKCSA156"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "비전·의료영상",
    "fullName": "International Conference on Pattern Recognition"
   },
@@ -180,6 +201,7 @@
     "BKCSA113"
    ],
    "if": "oral 4 / spotlight 2",
+   "ccf": "A",
    "field": "비전",
    "fullName": "IEEE/CVF International Conference on Computer Vision"
   },
@@ -189,6 +211,7 @@
     "BKCSA149"
    ],
    "if": 1,
+   "ccf": null,
    "field": "비전",
    "fullName": "IEEE International Conference on Advanced Visual and Signal-Based Systems"
   },
@@ -198,6 +221,7 @@
     "BKCSA004"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "LiDAR·모바일시스템",
    "fullName": "Annual International Conference on Mobile Computing and Networking"
   },
@@ -207,6 +231,7 @@
     "BKCSA161"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "XR",
    "fullName": "IEEE International Symposium on Mixed and Augmented Reality"
   },
@@ -216,6 +241,7 @@
     "BKCSA022"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "그래픽스·시각화",
    "fullName": "IEEE Visualization Conference"
   },
@@ -225,6 +251,7 @@
     "BKCSA081"
    ],
    "if": 2,
+   "ccf": "A",
    "field": "XR·인터랙션",
    "fullName": "ACM Symposium on User Interface Software and Technology"
   },
@@ -234,6 +261,7 @@
     "BKCSA005"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "비전·멀티미디어",
    "fullName": "ACM International Conference on Multimedia"
   },
@@ -243,6 +271,7 @@
     "BKCSA123"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "보안·공격방어",
    "fullName": "International Symposium on Research in Attacks, Intrusions and Defenses"
   },
@@ -252,6 +281,7 @@
     "BKCSA126"
    ],
    "if": 2,
+   "ccf": null,
    "field": "LiDAR·로보틱스",
    "fullName": "Robotics: Science and Systems"
   },
@@ -261,6 +291,7 @@
     "BKCSA124"
    ],
    "if": 2,
+   "ccf": "A",
    "field": "보안",
    "fullName": "Network and Distributed System Security Symposium"
   },
@@ -271,6 +302,7 @@
     "BKCSA087"
    ],
    "if": "oral 4 / spotlight 2",
+   "ccf": "A",
    "field": "생성·머신러닝",
    "fullName": "Conference on Neural Information Processing Systems"
   },
@@ -280,6 +312,7 @@
     "BKCSA074"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "보안·응용",
    "fullName": "Annual Computer Security Applications Conference"
   },
@@ -289,6 +322,7 @@
     "BKCSA125"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "그래픽스",
    "fullName": "Pacific Conference on Computer Graphics and Applications"
   },
@@ -298,6 +332,7 @@
     "BKCSA136"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "XR",
    "fullName": "ACM Symposium on Virtual Reality Software and Technology"
   },
@@ -307,6 +342,7 @@
     "BKCSA001"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "생성·AI",
    "fullName": "AAAI Conference on Artificial Intelligence"
   },
@@ -316,6 +352,7 @@
     "BKCSA105"
    ],
    "if": 2,
+   "ccf": "A",
    "field": "XR",
    "fullName": "IEEE Conference on Virtual Reality and 3D User Interfaces"
   },
@@ -325,6 +362,7 @@
     "BKCSA003"
    ],
    "if": 4,
+   "ccf": "A",
    "field": "XR·인터랙션",
    "fullName": "ACM Conference on Human Factors in Computing Systems"
   },
@@ -334,6 +372,7 @@
     "BKCSA157"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "LiDAR·로보틱스",
    "fullName": "IEEE International Conference on Robotics and Automation"
   },
@@ -343,6 +382,7 @@
     "BKCSA089"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "그래픽스",
    "fullName": "Annual Conference of the European Association for Computer Graphics"
   },
@@ -352,6 +392,7 @@
     "BKCSA172"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "생성·통계학습",
    "fullName": "International Conference on Artificial Intelligence and Statistics"
   },
@@ -362,6 +403,7 @@
     "BKCSA143"
    ],
    "if": "oral 2 / spotlight 1",
+   "ccf": "B",
    "field": "비전",
    "fullName": "European Conference on Computer Vision"
   },
@@ -371,6 +413,7 @@
     "BKCSA138"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "비전",
    "fullName": "Asian Conference on Computer Vision"
   },
@@ -380,6 +423,7 @@
     "BKCSA144"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "보안·금융",
    "fullName": "Financial Cryptography and Data Security"
   },
@@ -389,6 +433,7 @@
     "BKCSA146"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "보안·이론",
    "fullName": "IEEE Computer Security Foundations Symposium"
   },
@@ -398,6 +443,7 @@
     "BKCSA187"
    ],
    "if": 1,
+   "ccf": "C",
    "field": "보안·프라이버시",
    "fullName": "Symposium on Usable Privacy and Security"
   },
@@ -407,6 +453,7 @@
     "BKCSA040"
    ],
    "if": 3,
+   "ccf": "A",
    "field": "XR·인터랙션",
    "fullName": "ACM SIGCHI Conference on Computer-Supported Cooperative Work & Social Computing"
   },
@@ -416,6 +463,7 @@
     "BKCSA045"
    ],
    "if": 3,
+   "ccf": "A",
    "field": "XR·인터랙션",
    "fullName": "ACM International Joint Conference on Pervasive and Ubiquitous Computing"
   },
@@ -425,6 +473,7 @@
     "BKCSA076"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "XR·인터랙션",
    "fullName": "ACM International Conference on Intelligent User Interfaces"
   },
@@ -434,6 +483,7 @@
     "BKCSA056"
    ],
    "if": 3,
+   "ccf": "B",
    "field": "생성·학습이론",
    "fullName": "Conference on Learning Theory"
   },
@@ -443,6 +493,7 @@
     "BKCSA068"
    ],
    "if": 3,
+   "ccf": "B",
    "field": "생성·지식표현",
    "fullName": "International Conference on Principles of Knowledge Representation and Reasoning"
   },
@@ -452,6 +503,7 @@
     "BKCSA109"
    ],
    "if": 2,
+   "ccf": "B",
    "field": "생성·에이전트",
    "fullName": "International Conference on Autonomous Agents and Multiagent Systems"
   },
@@ -461,6 +513,7 @@
     "BKCSA142"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "생성·AI",
    "fullName": "European Conference on Artificial Intelligence"
   },
@@ -470,6 +523,7 @@
     "BKCSA173"
    ],
    "if": 1,
+   "ccf": "B",
    "field": "생성·계획",
    "fullName": "International Conference on Automated Planning and Scheduling"
   }

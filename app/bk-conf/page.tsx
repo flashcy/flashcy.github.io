@@ -34,6 +34,7 @@ export default function Page() {
       <style>{STANDALONE_CSS}</style>
       <ScheduleBoard
         asOf={schedule.asOf}
+        ccfEdition={schedule.ccfEdition}
         fields={schedule.fields}
         rows={schedule.rows}
         files={[

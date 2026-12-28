@@ -40,6 +40,7 @@ td.mon { background: #fff; vertical-align: top; padding-left: 0; line-height: 1.
 .if { font-size: calc(24pt * var(--k)); font-weight: 800; }
 .if2 { font-size: calc(19.2pt * var(--k)); font-weight: 700; color: var(--mute); margin-left: 2.35mm; }
 .kd { font-size: calc(12.5pt * var(--k)); font-weight: 600; color: var(--mute); }
+.cf { font-size: calc(18pt * var(--k)); font-weight: 600; color: var(--mute); margin-left: .1em; }
 .py { font-size: calc(13.5pt * var(--k)); font-weight: 600; color: var(--mute); }
 .pr { font-size: calc(19pt * var(--k)); }
 .est { display: inline-block; margin-left: 1.75mm; padding: 0 1.2mm; font-size: calc(12pt * var(--k)); font-weight: 700; line-height: 1.3; color: var(--mute); border: 1px solid var(--mute); border-radius: 1mm; vertical-align: .1em; }

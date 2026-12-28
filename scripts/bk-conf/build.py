@@ -21,8 +21,11 @@ HERE = Path(__file__).resolve().parent
 ASSETS = ROOT / 'public' / 'assets' / 'bk-conf'
 DATA = ROOT / 'lib' / 'bk-conf' / 'schedule.json'
 
-HEADERS = ['분야', '학회 · 회차', 'BK 인정 IF', 'Abstract 제출일', 'Paper 제출일',
+HEADERS = ['분야', '학회 · 회차', 'BK 인정 IF', 'CCF 등급', 'Abstract 제출일', 'Paper 제출일',
            '학회 기간', '장소', '학회 정식 명칭', '공식 출처 / 전회 일정']
+COL = {h: i for i, h in enumerate(HEADERS, 1)}
+CCF_EDITION = json.loads((HERE / 'targets.json').read_text(encoding='utf-8'))['ccfEdition']   # 중국컴퓨터학회(CCF) 추천 목록의 판
+CCF_NONE = '-'                              # 엑셀에서 CCF 목록에 없다는 표시
 
 # 포스터 오른쪽 위 범례의 6개 분야. words 는 엑셀 '분야' 칸을 '·' 로 나눈 낱말이다.
 # 첫 낱말이 색을 정하고, 나머지 낱말은 페이지의 분야 필터에만 쓴다 (예: 그래픽스·XR).
@@ -101,55 +104,69 @@ def read_if(value, where):
     return parts
 
 
+def read_ccf(value, where):
+    v = str(value or '').strip()
+    if v not in ('A', 'B', 'C', CCF_NONE):
+        raise SheetError(f'{where}: CCF 등급은 A, B, C 또는 {CCF_NONE}(목록에 없음)입니다 -> {value!r}')
+    return None if v == CCF_NONE else v
+
+
 def read_sheet(path):
     ws = openpyxl.load_workbook(path).worksheets[0]
-    head = [ws.cell(3, c).value for c in range(1, 10)]
-    if head != HEADERS:
+    head = [c.value for c in ws[3][:len(HEADERS)]]
+    old = [h for h in HEADERS if h != 'CCF 등급']     # CCF 등급 열이 없던 처음 엑셀도 포스터로 만들 수 있게 한다
+    if head == HEADERS:
+        col = COL
+    elif head[:len(old)] == old:
+        col = {h: i for i, h in enumerate(old, 1)}
+    else:
         raise SheetError(f'3행의 열 이름이 다릅니다 -> {head}')
     title = str(ws['A2'].value).strip()
     rows, seen = [], set()
     for r in range(4, ws.max_row + 1):
-        if ws.cell(r, 2).value is None:
+        at = lambda h: ws.cell(r, col[h])
+        if at('학회 · 회차').value is None:
             continue
         w = f'{path.name} {r}행'
-        field = str(ws.cell(r, 1).value).strip()
+        field = str(at('분야').value).strip()
         words = field.split('·')
         if words[0] not in WORD2FIELD:
             raise SheetError(f'{w}: 6개 분야에 속하지 않습니다 -> {field!r}')
         cats = list(dict.fromkeys(WORD2FIELD[x] for x in words if x in WORD2FIELD))
 
-        label = str(ws.cell(r, 2).value).strip()
+        label = str(at('학회 · 회차').value).strip()
         name, _, rnd = label.partition(' · ')
         if label in seen:
             raise SheetError(f'{w}: 같은 학회·회차가 두 번 나옵니다 -> {label}')
         seen.add(label)
 
-        a = ws.cell(r, 4)
+        a = at('Abstract 제출일')
         if isinstance(a.value, dt.datetime):
             abstract = dict(read_deadline(a, w + ' Abstract'), text=None)
         elif a.value in ABSTRACT_TEXT:
             abstract = dict(date=None, est=False, note=None, text=ABSTRACT_TEXT[a.value])
         else:
             raise SheetError(f'{w}: Abstract 문구를 모릅니다 -> {a.value!r}')
-        p = ws.cell(r, 5)
+        p = at('Paper 제출일')
         if p.value == ROLLING:               # 마감 없이 늘 받는 학회 (저널 방식)
             paper = dict(date=None, est=False, note=None, text=ROLLING)
         else:
             paper = dict(read_deadline(p, w + ' Paper'), text=None)
 
-        place = str(ws.cell(r, 7).value).strip()
+        place = str(at('장소').value).strip()
         main, _, sub = place.partition(' · ')
-        urls = [u.strip() for u in str(ws.cell(r, 9).value or '').split('\n') if u.strip()]
+        urls = [u.strip() for u in str(at('공식 출처 / 전회 일정').value or '').split('\n') if u.strip()]
         if not urls or not all(re.match(r'https?://', u) for u in urls):
             raise SheetError(f'{w}: 공식 출처 주소를 확인하세요 -> {urls}')
-        period = read_period(ws.cell(r, 6).value, w)
+        period = read_period(at('학회 기간').value, w)
         if paper['date'] and paper['date'] > period['start']:
             raise SheetError(f'{w}: Paper 마감이 학회 시작보다 늦습니다.')
         if abstract['date'] and paper['date'] and abstract['date'] > paper['date']:
             raise SheetError(f'{w}: Abstract 마감이 Paper 마감보다 늦습니다.')
         rows.append(dict(
-            name=name, round=rnd or None, fullName=str(ws.cell(r, 8).value).strip(),
-            field=field, cats=cats, bk=read_if(ws.cell(r, 3).value, w),
+            name=name, round=rnd or None, fullName=str(at('학회 정식 명칭').value).strip(),
+            field=field, cats=cats, bk=read_if(at('BK 인정 IF').value, w),
+            ccf=read_ccf(at('CCF 등급').value, w) if 'CCF 등급' in col else None,
             abstract=abstract, paper=paper, period=period,
             place=dict(main=main, sub=sub or None,
                        tba=bool(re.search('미발표|미확정|확인 필요', place))),
@@ -186,6 +203,7 @@ def poster_row(x, first):
     for i, b in enumerate(x['bk']):
         kind = f'<span class="kd"> {b["kind"]}</span>' if b['kind'] else ''
         ifs.append(f'<span class="{"if" if i == 0 else "if2"}">{b["v"]}</span>{kind}')
+    ccf = f'<span class="cf"> ({x["ccf"]})</span>' if x['ccf'] else ''
     extra = f'<div class="sub">+ {per["extra"][0]}–{per["extra"][1]}</div>' if per['extra'] else ''
     est = '<span class="est">예상</span>' if per['est'] else ''
     sub = f'<div class="sub">{esc(x["place"]["sub"])}</div>' if x['place']['sub'] else ''
@@ -195,7 +213,7 @@ def poster_row(x, first):
     return (f'<td>{due}</td>'
             f'<td>{abst}</td><td><span class="nm">{esc(x["name"])}</span>{rnd}</td>'
             f'<td><i class="sq" style="background:{color}"></i><span class="fd">{esc(x["field"])}</span></td>'
-            f'<td class="bk">{"".join(ifs)}</td>'
+            f'<td class="bk">{"".join(ifs)}{ccf}</td>'
             f'<td><span class="py">{per["start"][:4]}</span><span class="pr"> {md(per["start"])}–{md(per["end"])}</span>{est}{extra}</td>'
             f'<td class="{"tba" if x["place"]["tba"] else ""}"><div class="pl">{esc(x["place"]["main"])}</div>{sub}</td>')
 
@@ -227,14 +245,16 @@ def poster_html(title, rows, asof, stem):
         f"@font-face{{font-family:Pretendard;font-weight:{w};src:url('{(HERE / 'fonts' / f'Pretendard-{n}.woff2').as_uri()}') format('woff2')}}"
         for n, w in (('Medium', 500), ('SemiBold', 600), ('Bold', 700), ('ExtraBold', 800)))
     css = (HERE / 'poster.css').read_text(encoding='utf-8')
+    ccf_note = (f'<p>BK 인정 IF 옆 괄호는 중국컴퓨터학회(CCF) 추천 목록 {CCF_EDITION}의 등급입니다. 괄호가 없으면 목록에 없는 학회입니다.</p>'
+                if any(x['ccf'] for x in rows) else '')
     return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>BK 학회 제출 일정 포스터</title>
 <style>{faces}{css}</style></head><body><div class="page">
 <header><div><h1>{esc(title)}</h1><p class="lead"><b>Paper 마감순</b> · {span} · {len(rows)}개 학회</p></div><ul class="legend">{legend}</ul></header>
 <div class="fit"><table><colgroup>{''.join(f'<col style="width:{w}mm">' for w in (36, 58, 62, 127, 72, 52, 73, 66))}</colgroup>
-<thead><tr><th></th><th class="on">Paper 마감</th><th>Abstract 마감</th><th>학회 · 회차</th><th>분야</th><th>BK 인정 IF</th><th>학회 기간</th><th>장소</th></tr></thead>
+<thead><tr><th></th><th class="on">Paper 마감</th><th>Abstract 마감</th><th>학회 · 회차</th><th>분야</th><th>BK 인정 IF{' (CCF)' if any(x['ccf'] for x in rows) else ''}</th><th>학회 기간</th><th>장소</th></tr></thead>
 <tbody>{''.join(body)}</tbody></table></div>
 <footer><div><p><b>없음</b> 별도 Abstract 마감 없음 &nbsp;·&nbsp; <b>없음*</b> 전회 기준으로 없음 &nbsp;·&nbsp; <b>미공지 / 미발표</b> 공식 발표 전 &nbsp;·&nbsp; <b>예상</b> 전회 일정으로 추정한 학회 기간</p>
-<p>마감 시각과 시간대(AoE 등)는 각 학회 CFP에서 확인하세요. 연도가 붙은 Abstract 날짜는 Paper 마감과 해가 다릅니다.</p></div>
+<p>마감 시각과 시간대(AoE 등)는 각 학회 CFP에서 확인하세요. 연도가 붙은 Abstract 날짜는 Paper 마감과 해가 다릅니다.</p>{ccf_note}</div>
 <div class="r"><p>자료 기준일 <b>{asof[:4]}. {asof[4:6]}. {asof[6:]}</b></p><p>{esc(stem)}</p></div></footer>
 </div><script>
 /* 행이 늘어나 한 장을 넘으면 표 안의 글자와 여백만 같은 비율로 줄이고, 남는 높이는 행에 고르게 나눈다. */
@@ -300,11 +320,14 @@ def main():
         print('PDF  ', args.pdf)
         return
 
+    if not any(x['ccf'] for x in rows):
+        raise SheetError('CCF 등급 열이 없습니다. refresh.py 로 만든 엑셀을 쓰거나 열을 넣어 주세요.')
     pdf = ASSETS / f'BK_학회_제출일정_포스터_A1_{asof}.pdf'
     make_pdf(markup, pdf)
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps(dict(
         asOf=f'{asof[:4]}-{asof[4:6]}-{asof[6:]}', xlsx=xlsx.name, pdf=pdf.name,
+        ccfEdition=CCF_EDITION,
         sha256=hashlib.sha256(xlsx.read_bytes()).hexdigest(),
         fields=[{k: f[k] for k in ('id', 'label')} for f in FIELDS], rows=rows),
         ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
