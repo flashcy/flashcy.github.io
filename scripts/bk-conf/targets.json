@@ -1,0 +1,519 @@
+{
+ "rule": "BK21 4단계 CS 분야 우수 국제학술대회 목록 중 6개 분야(비전·의료영상, 그래픽스, 보안, 생성·AI, XR·인터랙션, LiDAR·로보틱스)에 드는 학회. 보안은 순수 암호학 학회를 빼고, CFP 주제에 AI가 있는 학회를 넣는다(2026-12-28 사용자 결정).",
+ "targets": [
+  {
+   "name": "SenSys",
+   "bk": [
+    "BKCSA041"
+   ],
+   "if": 3,
+   "field": "LiDAR·센싱시스템",
+   "fullName": "ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems"
+  },
+  {
+   "name": "CVPR",
+   "bk": [
+    "BKCSA014",
+    "BKCSA086"
+   ],
+   "if": "oral 4 / spotlight 2",
+   "field": "비전",
+   "fullName": "IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+  },
+  {
+   "name": "S&P",
+   "bk": [
+    "BKCSA021"
+   ],
+   "if": 4,
+   "field": "보안",
+   "fullName": "IEEE Symposium on Security and Privacy"
+  },
+  {
+   "name": "SoCG",
+   "bk": [
+    "BKCSA072"
+   ],
+   "if": 2,
+   "field": "그래픽스·계산기하",
+   "fullName": "International Symposium on Computational Geometry"
+  },
+  {
+   "name": "MobiSys",
+   "bk": [
+    "BKCSA043"
+   ],
+   "if": 3,
+   "field": "LiDAR·센싱시스템",
+   "fullName": "ACM International Conference on Mobile Systems, Applications, and Services"
+  },
+  {
+   "name": "ASIACCS",
+   "bk": [
+    "BKCSA135"
+   ],
+   "if": 1,
+   "field": "보안",
+   "fullName": "ACM Asia Conference on Computer and Communications Security"
+  },
+  {
+   "name": "IFIP SEC",
+   "bk": [
+    "BKCSA168"
+   ],
+   "if": 1,
+   "field": "보안",
+   "fullName": "IFIP International Information Security and Privacy Conference"
+  },
+  {
+   "name": "ESORICS",
+   "bk": [
+    "BKCSA096"
+   ],
+   "if": 2,
+   "field": "보안",
+   "fullName": "European Symposium on Research in Computer Security"
+  },
+  {
+   "name": "I3D",
+   "bk": [
+    "BKCSA132"
+   ],
+   "if": 1,
+   "field": "그래픽스·XR",
+   "fullName": "ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games"
+  },
+  {
+   "name": "IJCAI",
+   "bk": [
+    "BKCSA033"
+   ],
+   "if": 4,
+   "field": "생성·AI",
+   "fullName": "International Joint Conference on Artificial Intelligence"
+  },
+  {
+   "name": "CCS",
+   "bk": [
+    "BKCSA002"
+   ],
+   "if": 4,
+   "field": "보안",
+   "fullName": "ACM Conference on Computer and Communications Security"
+  },
+  {
+   "name": "SIGGRAPH",
+   "bk": [
+    "BKCSA024"
+   ],
+   "if": 4,
+   "field": "그래픽스",
+   "fullName": "International Conference on Computer Graphics and Interactive Techniques"
+  },
+  {
+   "name": "USENIX Security",
+   "bk": [
+    "BKCSA071"
+   ],
+   "if": 3,
+   "field": "보안",
+   "fullName": "USENIX Security Symposium"
+  },
+  {
+   "name": "ICML",
+   "bk": [
+    "BKCSA027"
+   ],
+   "if": "oral 4",
+   "field": "생성·머신러닝",
+   "fullName": "International Conference on Machine Learning"
+  },
+  {
+   "name": "ICMR",
+   "bk": [
+    "BKCSA129"
+   ],
+   "if": 1,
+   "field": "비전·멀티미디어",
+   "fullName": "ACM International Conference on Multimedia Retrieval"
+  },
+  {
+   "name": "SGP",
+   "bk": [
+    "BKCSA140"
+   ],
+   "if": 1,
+   "field": "그래픽스",
+   "fullName": "Eurographics Symposium on Geometry Processing"
+  },
+  {
+   "name": "UAI",
+   "bk": [
+    "BKCSA057"
+   ],
+   "if": 3,
+   "field": "생성·확률모형",
+   "fullName": "Conference on Uncertainty in Artificial Intelligence"
+  },
+  {
+   "name": "MICCAI",
+   "bk": [
+    "BKCSA179"
+   ],
+   "if": 1,
+   "field": "의료영상",
+   "fullName": "International Conference on Medical Image Computing and Computer-Assisted Intervention"
+  },
+  {
+   "name": "ICPR",
+   "bk": [
+    "BKCSA156"
+   ],
+   "if": 1,
+   "field": "비전·의료영상",
+   "fullName": "International Conference on Pattern Recognition"
+  },
+  {
+   "name": "ICCV",
+   "bk": [
+    "BKCSA025",
+    "BKCSA113"
+   ],
+   "if": "oral 4 / spotlight 2",
+   "field": "비전",
+   "fullName": "IEEE/CVF International Conference on Computer Vision"
+  },
+  {
+   "name": "AVSS",
+   "bk": [
+    "BKCSA149"
+   ],
+   "if": 1,
+   "field": "비전",
+   "fullName": "IEEE International Conference on Advanced Visual and Signal-Based Systems"
+  },
+  {
+   "name": "MobiCom",
+   "bk": [
+    "BKCSA004"
+   ],
+   "if": 4,
+   "field": "LiDAR·모바일시스템",
+   "fullName": "Annual International Conference on Mobile Computing and Networking"
+  },
+  {
+   "name": "ISMAR",
+   "bk": [
+    "BKCSA161"
+   ],
+   "if": 1,
+   "field": "XR",
+   "fullName": "IEEE International Symposium on Mixed and Augmented Reality"
+  },
+  {
+   "name": "IEEE VIS",
+   "bk": [
+    "BKCSA022"
+   ],
+   "if": 4,
+   "field": "그래픽스·시각화",
+   "fullName": "IEEE Visualization Conference"
+  },
+  {
+   "name": "UIST",
+   "bk": [
+    "BKCSA081"
+   ],
+   "if": 2,
+   "field": "XR·인터랙션",
+   "fullName": "ACM Symposium on User Interface Software and Technology"
+  },
+  {
+   "name": "ACM MM",
+   "bk": [
+    "BKCSA005"
+   ],
+   "if": 4,
+   "field": "비전·멀티미디어",
+   "fullName": "ACM International Conference on Multimedia"
+  },
+  {
+   "name": "RAID",
+   "bk": [
+    "BKCSA123"
+   ],
+   "if": 2,
+   "field": "보안·공격방어",
+   "fullName": "International Symposium on Research in Attacks, Intrusions and Defenses"
+  },
+  {
+   "name": "RSS",
+   "bk": [
+    "BKCSA126"
+   ],
+   "if": 2,
+   "field": "LiDAR·로보틱스",
+   "fullName": "Robotics: Science and Systems"
+  },
+  {
+   "name": "NDSS",
+   "bk": [
+    "BKCSA124"
+   ],
+   "if": 2,
+   "field": "보안",
+   "fullName": "Network and Distributed System Security Symposium"
+  },
+  {
+   "name": "NeurIPS",
+   "bk": [
+    "BKCSA015",
+    "BKCSA087"
+   ],
+   "if": "oral 4 / spotlight 2",
+   "field": "생성·머신러닝",
+   "fullName": "Conference on Neural Information Processing Systems"
+  },
+  {
+   "name": "ACSAC",
+   "bk": [
+    "BKCSA074"
+   ],
+   "if": 2,
+   "field": "보안·응용",
+   "fullName": "Annual Computer Security Applications Conference"
+  },
+  {
+   "name": "Pacific Graphics",
+   "bk": [
+    "BKCSA125"
+   ],
+   "if": 2,
+   "field": "그래픽스",
+   "fullName": "Pacific Conference on Computer Graphics and Applications"
+  },
+  {
+   "name": "VRST",
+   "bk": [
+    "BKCSA136"
+   ],
+   "if": 1,
+   "field": "XR",
+   "fullName": "ACM Symposium on Virtual Reality Software and Technology"
+  },
+  {
+   "name": "AAAI",
+   "bk": [
+    "BKCSA001"
+   ],
+   "if": 4,
+   "field": "생성·AI",
+   "fullName": "AAAI Conference on Artificial Intelligence"
+  },
+  {
+   "name": "IEEE VR",
+   "bk": [
+    "BKCSA105"
+   ],
+   "if": 2,
+   "field": "XR",
+   "fullName": "IEEE Conference on Virtual Reality and 3D User Interfaces"
+  },
+  {
+   "name": "CHI",
+   "bk": [
+    "BKCSA003"
+   ],
+   "if": 4,
+   "field": "XR·인터랙션",
+   "fullName": "ACM Conference on Human Factors in Computing Systems"
+  },
+  {
+   "name": "ICRA",
+   "bk": [
+    "BKCSA157"
+   ],
+   "if": 1,
+   "field": "LiDAR·로보틱스",
+   "fullName": "IEEE International Conference on Robotics and Automation"
+  },
+  {
+   "name": "Eurographics",
+   "bk": [
+    "BKCSA089"
+   ],
+   "if": 2,
+   "field": "그래픽스",
+   "fullName": "Annual Conference of the European Association for Computer Graphics"
+  },
+  {
+   "name": "AISTATS",
+   "bk": [
+    "BKCSA172"
+   ],
+   "if": 1,
+   "field": "생성·통계학습",
+   "fullName": "International Conference on Artificial Intelligence and Statistics"
+  },
+  {
+   "name": "ECCV",
+   "bk": [
+    "BKCSA092",
+    "BKCSA143"
+   ],
+   "if": "oral 2 / spotlight 1",
+   "field": "비전",
+   "fullName": "European Conference on Computer Vision"
+  },
+  {
+   "name": "ACCV",
+   "bk": [
+    "BKCSA138"
+   ],
+   "if": 1,
+   "field": "비전",
+   "fullName": "Asian Conference on Computer Vision"
+  },
+  {
+   "name": "FC",
+   "bk": [
+    "BKCSA144"
+   ],
+   "if": 1,
+   "field": "보안·금융",
+   "fullName": "Financial Cryptography and Data Security"
+  },
+  {
+   "name": "CSF",
+   "bk": [
+    "BKCSA146"
+   ],
+   "if": 1,
+   "field": "보안·이론",
+   "fullName": "IEEE Computer Security Foundations Symposium"
+  },
+  {
+   "name": "SOUPS",
+   "bk": [
+    "BKCSA187"
+   ],
+   "if": 1,
+   "field": "보안·프라이버시",
+   "fullName": "Symposium on Usable Privacy and Security"
+  },
+  {
+   "name": "CSCW",
+   "bk": [
+    "BKCSA040"
+   ],
+   "if": 3,
+   "field": "XR·인터랙션",
+   "fullName": "ACM SIGCHI Conference on Computer-Supported Cooperative Work & Social Computing"
+  },
+  {
+   "name": "UbiComp",
+   "bk": [
+    "BKCSA045"
+   ],
+   "if": 3,
+   "field": "XR·인터랙션",
+   "fullName": "ACM International Joint Conference on Pervasive and Ubiquitous Computing"
+  },
+  {
+   "name": "IUI",
+   "bk": [
+    "BKCSA076"
+   ],
+   "if": 2,
+   "field": "XR·인터랙션",
+   "fullName": "ACM International Conference on Intelligent User Interfaces"
+  },
+  {
+   "name": "COLT",
+   "bk": [
+    "BKCSA056"
+   ],
+   "if": 3,
+   "field": "생성·학습이론",
+   "fullName": "Conference on Learning Theory"
+  },
+  {
+   "name": "KR",
+   "bk": [
+    "BKCSA068"
+   ],
+   "if": 3,
+   "field": "생성·지식표현",
+   "fullName": "International Conference on Principles of Knowledge Representation and Reasoning"
+  },
+  {
+   "name": "AAMAS",
+   "bk": [
+    "BKCSA109"
+   ],
+   "if": 2,
+   "field": "생성·에이전트",
+   "fullName": "International Conference on Autonomous Agents and Multiagent Systems"
+  },
+  {
+   "name": "ECAI",
+   "bk": [
+    "BKCSA142"
+   ],
+   "if": 1,
+   "field": "생성·AI",
+   "fullName": "European Conference on Artificial Intelligence"
+  },
+  {
+   "name": "ICAPS",
+   "bk": [
+    "BKCSA173"
+   ],
+   "if": 1,
+   "field": "생성·계획",
+   "fullName": "International Conference on Automated Planning and Scheduling"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "CRYPTO",
+   "bk": [
+    "BKCSA032"
+   ],
+   "if": 4,
+   "field": "보안·암호",
+   "fullName": "International Cryptology Conference",
+   "reason": "순수 암호학 학회이고 CFP 주제에 AI가 없다(2026-12-28 확인)."
+  },
+  {
+   "name": "EUROCRYPT",
+   "bk": [
+    "BKCSA030"
+   ],
+   "if": 4,
+   "field": "보안·암호",
+   "fullName": "International Conference on the Theory and Applications of Cryptographic Techniques",
+   "reason": "순수 암호학 학회이고 CFP 주제에 AI가 없다(2026-12-28 확인)."
+  },
+  {
+   "name": "ASIACRYPT",
+   "bk": [
+    "BKCSA118"
+   ],
+   "if": 2,
+   "field": "보안·암호",
+   "fullName": "International Conference on the Theory and Application of Cryptology and Information Security",
+   "reason": "순수 암호학 학회이고 CFP 주제에 AI가 없다(2026-12-28 확인)."
+  },
+  {
+   "name": "TCC",
+   "bk": [
+    "BKCSA188"
+   ],
+   "if": 1,
+   "field": "보안·암호",
+   "fullName": "Theory of Cryptography Conference",
+   "reason": "순수 암호학 학회이고 CFP 주제에 AI가 없다(2026-12-28 확인)."
+  }
+ ]
+}

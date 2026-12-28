@@ -1,0 +1,52 @@
+/* A1 포스터. 치수는 원본 PDF(BK_학회_제출일정_포스터_A1.pdf)에서 잰 값이다.
+   --k 는 행이 많아 한 장을 넘을 때만 1보다 작아진다. */
+@page { size: 594mm 841mm; margin: 0; }
+:root { --k: 1; --ink: #141414; --mute: #595959; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Pretendard, 'Noto Sans KR', sans-serif; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.page { position: relative; width: 594mm; height: 840.9mm; overflow: hidden; }
+
+header { position: absolute; left: 24mm; right: 24mm; top: 0; }
+h1 { position: absolute; left: 0; top: 72px; font-size: 88pt; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; white-space: nowrap; }
+.lead { position: absolute; left: 0; top: 221px; font-size: 24pt; line-height: 1.2; letter-spacing: -.01em; color: var(--mute); white-space: nowrap; }
+.lead b { font-weight: 700; color: var(--ink); }
+.legend { position: absolute; right: 0; top: 124px; list-style: none; display: grid; grid-template-rows: repeat(3, 47px); grid-auto-flow: column; column-gap: 10mm; font-size: 21pt; font-weight: 600; line-height: 34px; white-space: nowrap; }
+.legend .sq { margin-right: 2.6mm; }
+.sq { display: inline-block; width: 5mm; height: 5mm; border-radius: 1mm; vertical-align: -.5mm; }
+
+.fit { position: absolute; left: 24mm; right: 24mm; top: 288px; height: 2750px; }
+table { width: 546mm; table-layout: fixed; border-collapse: collapse; }
+th { height: 48px; padding: 0 2.4mm; font-size: 16.5pt; font-weight: 600; text-align: left; line-height: 1.2; color: var(--mute); vertical-align: top; padding-top: 6px; border-bottom: 1.2mm solid var(--ink); }
+th.on { font-weight: 800; color: var(--ink); }
+td { height: calc(53px * var(--k)); padding: calc(1.5mm * var(--k)) 2.4mm; vertical-align: middle; line-height: 1.15; white-space: nowrap; border-top: 1px solid #cfcfcf; }
+tr.first > td { border-top: .8mm solid var(--ink); }
+tr.alt > td { background: #f1f1ec; }
+tr.year > td { height: calc(51px * var(--k)); letter-spacing: .02em; background: var(--ink); color: #fff; font-size: calc(19pt * var(--k)); font-weight: 800; border-top: 0; }
+tr.year + tr > td { border-top: 0; }
+tbody { border-bottom: .8mm solid var(--ink); }
+td.mon { background: #fff; vertical-align: top; padding-left: 0; line-height: 1.2; }
+.mn { font-size: calc(38pt * var(--k)); font-weight: 800; letter-spacing: -.03em; }
+.ml { font-size: calc(20pt * var(--k)); font-weight: 700; margin-left: .085em; }
+.pd { font-size: calc(27pt * var(--k)); font-weight: 800; letter-spacing: -.01em; }
+.wd { font-size: calc(15pt * var(--k)); font-weight: 600; margin-left: .065em; color: var(--mute); }
+.ab { font-size: calc(22pt * var(--k)); font-weight: 600; }
+.yr { font-size: .7em; margin-right: .1em; color: var(--mute); }
+.wd2 { font-size: calc(14pt * var(--k)); font-weight: 600; margin-left: .09em; color: var(--mute); }
+.tx { font-size: calc(17pt * var(--k)); color: var(--mute); }
+.nm { font-size: calc(24pt * var(--k)); font-weight: 700; letter-spacing: -.012em; }
+.rd { font-size: calc(16pt * var(--k)); font-weight: 600; margin-left: .15em; color: var(--mute); }
+.fd { font-size: calc(17pt * var(--k)); margin-left: 2.6mm; }
+.if { font-size: calc(24pt * var(--k)); font-weight: 800; }
+.if2 { font-size: calc(19.2pt * var(--k)); font-weight: 700; color: var(--mute); margin-left: 2.35mm; }
+.kd { font-size: calc(12.5pt * var(--k)); font-weight: 600; color: var(--mute); }
+.py { font-size: calc(13.5pt * var(--k)); font-weight: 600; color: var(--mute); }
+.pr { font-size: calc(19pt * var(--k)); }
+.est { display: inline-block; margin-left: 1.75mm; padding: 0 1.2mm; font-size: calc(12pt * var(--k)); font-weight: 700; line-height: 1.3; color: var(--mute); border: 1px solid var(--mute); border-radius: 1mm; vertical-align: .1em; }
+.pl { font-size: calc(17pt * var(--k)); }
+.sub { font-size: calc(13pt * var(--k)); line-height: 1.1; color: var(--mute); }
+.tba { color: var(--mute); }
+
+footer { position: absolute; left: 24mm; right: 24mm; top: 3056px; display: flex; justify-content: space-between; font-size: 14pt; line-height: 27px; color: var(--mute); }
+footer b { font-weight: 700; color: var(--ink); }
+footer .r { text-align: right; }

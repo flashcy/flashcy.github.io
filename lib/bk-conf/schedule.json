@@ -1,0 +1,2593 @@
+{
+ "asOf": "2026-12-28",
+ "xlsx": "BK_IF_학회_제출일정_20261228.xlsx",
+ "pdf": "BK_학회_제출일정_포스터_A1_20261228.pdf",
+ "sha256": "2fa1f6f6160908d64dab482f2fe061f8af299958efd6033533d3eccd19ff3611",
+ "fields": [
+  {
+   "id": "vision",
+   "label": "비전·의료영상"
+  },
+  {
+   "id": "graphics",
+   "label": "그래픽스"
+  },
+  {
+   "id": "security",
+   "label": "보안"
+  },
+  {
+   "id": "genai",
+   "label": "생성·AI"
+  },
+  {
+   "id": "xr",
+   "label": "XR·인터랙션"
+  },
+  {
+   "id": "lidar",
+   "label": "LiDAR·로보틱스"
+  }
+ ],
+ "rows": [
+  {
+   "name": "ESORICS 2027",
+   "round": "1차",
+   "fullName": "European Symposium on Research in Computer Security",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미공지"
+   },
+   "paper": {
+    "date": "2027-01-08",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-09-13",
+    "end": "2027-09-17",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "오스트리아 빈",
+    "sub": "University of Vienna",
+    "tba": false
+   },
+   "urls": [
+    "https://www.esorics2027.org/call-for/papers",
+    "https://www.esorics2027.org/home"
+   ]
+  },
+  {
+   "name": "IJCAI 2027",
+   "round": null,
+   "fullName": "International Joint Conference on Artificial Intelligence",
+   "field": "생성·AI",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-01-04",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-01-11",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-08-07",
+    "end": "2027-08-13",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "일본 교토",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+    "https://2027.ijcai.org/",
+    "https://www.ijcai.org/future_conferences"
+   ]
+  },
+  {
+   "name": "CCS 2027",
+   "round": "1차",
+   "fullName": "ACM Conference on Computer and Communications Security",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-01-11",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "paper": {
+    "date": "2027-01-15",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-11",
+    "end": "2027-10-15",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 애틀랜타",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.sigsac.org/ccs/CCS2027/cfp.html",
+    "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md",
+    "https://www.sigsac.org/ccs/CCS2027/"
+   ]
+  },
+  {
+   "name": "ICML 2027",
+   "round": null,
+   "fullName": "International Conference on Machine Learning",
+   "field": "생성·머신러닝",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": "oral"
+    }
+   ],
+   "abstract": {
+    "date": "2027-01-14",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-01-22",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-07-31",
+    "end": "2027-08-06",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "브라질 리우데자네이루",
+    "sub": "Riocentro",
+    "tba": false
+   },
+   "urls": [
+    "https://icml.cc/Conferences/2027/CallForPapers",
+    "https://icml.cc/Conferences/2027/Dates",
+    "https://icml.cc/Conferences/2027"
+   ]
+  },
+  {
+   "name": "USENIX Security 2027",
+   "round": "2차",
+   "fullName": "USENIX Security Symposium",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-01-19",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-01-26",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-08-11",
+    "end": "2027-08-13",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 덴버",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+   ]
+  },
+  {
+   "name": "SIGGRAPH 2027",
+   "round": null,
+   "fullName": "International Conference on Computer Graphics and Interactive Techniques",
+   "field": "그래픽스",
+   "cats": [
+    "graphics"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-01-21",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-01-28",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-08-08",
+    "end": "2027-08-12",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 애너하임",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://s2027.siggraph.org/program/technical-papers/",
+    "https://s2027.siggraph.org/",
+    "https://s2027.siggraph.org/submit-to-siggraph/"
+   ]
+  },
+  {
+   "name": "CSF 2027",
+   "round": "겨울",
+   "fullName": "IEEE Computer Security Foundations Symposium",
+   "field": "보안·이론",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미공지"
+   },
+   "paper": {
+    "date": "2027-01-28",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-09-13",
+    "end": "2027-09-17",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "일본 도쿄",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.ieee-security.org/TC/CSF2027/cfp.html",
+    "https://csf2027.ieee-security.org/cfp.html",
+    "https://csf2027.ieee-security.org/"
+   ]
+  },
+  {
+   "name": "COLT 2027",
+   "round": null,
+   "fullName": "Conference on Learning Theory",
+   "field": "생성·학습이론",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미공지"
+   },
+   "paper": {
+    "date": "2027-01-29",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "일본 도쿄",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://learningtheory.org/colt2027/",
+    "https://learningtheory.org/colt2027/cfp.html"
+   ]
+  },
+  {
+   "name": "ICMR 2027",
+   "round": null,
+   "fullName": "ACM International Conference on Multimedia Retrieval",
+   "field": "비전·멀티미디어",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미공지"
+   },
+   "paper": {
+    "date": "2027-01-31",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-06-07",
+    "end": "2027-06-10",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "싱가포르",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.icmr2027.org/cfc",
+    "https://www.icmr2027.org/date"
+   ]
+  },
+  {
+   "name": "UbiComp 2027",
+   "round": "1차",
+   "fullName": "ACM International Joint Conference on Pervasive and Ubiquitous Computing",
+   "field": "XR·인터랙션",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-02-01",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-03",
+    "end": "2027-10-07",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "대한민국 서울",
+    "sub": "Grand Walkerhill",
+    "tba": false
+   },
+   "urls": [
+    "https://www.ubicomp.org/ubicomp-iswc-2027/",
+    "https://ubicomp.org/ubicomp-iswc-2026/iswc_author_guide/"
+   ]
+  },
+  {
+   "name": "SGP 2027",
+   "round": "1차",
+   "fullName": "Eurographics Symposium on Geometry Processing",
+   "field": "그래픽스",
+   "cats": [
+    "graphics"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-02-02",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "paper": {
+    "date": "2027-02-04",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "period": {
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "싱가포르",
+    "sub": "Suntec",
+    "tba": false
+   },
+   "urls": [
+    "https://sgp2027.github.io/call-for-papers.html",
+    "https://sgp2027.github.io/",
+    "https://igs2027singapore.github.io/"
+   ]
+  },
+  {
+   "name": "I3D 2027",
+   "round": null,
+   "fullName": "ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games",
+   "field": "그래픽스·XR",
+   "cats": [
+    "graphics",
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미공지"
+   },
+   "paper": {
+    "date": "2027-02-04",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-05-24",
+    "end": "2027-05-26",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 필라델피아",
+    "sub": "Cesium",
+    "tba": false
+   },
+   "urls": [
+    "https://i3dsymposium.org/2027/cfp.html",
+    "https://i3dsymposium.org/2027/"
+   ]
+  },
+  {
+   "name": "MICCAI 2027",
+   "round": null,
+   "fullName": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+   "field": "의료영상",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-02-11",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-02-25",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-09-27",
+    "end": "2027-10-01",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "뉴질랜드 오클랜드",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "https://conferences.miccai.org/2027/en/",
+    "https://miccai.org/upcoming-conferences/"
+   ]
+  },
+  {
+   "name": "SOUPS 2027",
+   "round": null,
+   "fullName": "Symposium on Usable Privacy and Security",
+   "field": "보안·프라이버시",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-02-18",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-02-25",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-08-08",
+    "end": "2027-08-10",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 덴버",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.usenix.org/conference/soups2027/call-for-papers",
+    "https://www.usenix.org/conference/soups2027"
+   ]
+  },
+  {
+   "name": "UAI 2027",
+   "round": null,
+   "fullName": "Conference on Uncertainty in Artificial Intelligence",
+   "field": "생성·확률모형",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미공지"
+   },
+   "paper": {
+    "date": "2027-02-26",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-08-16",
+    "end": "2027-08-20",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "캐나다 토론토",
+    "sub": "The Carlu",
+    "tba": false
+   },
+   "urls": [
+    "https://auai.org/uai2027/call_for_papers",
+    "https://auai.org/uai2027/",
+    "https://www.auai.org/uai2027/call_for_papers"
+   ]
+  },
+  {
+   "name": "ICPR 2027",
+   "round": null,
+   "fullName": "International Conference on Pattern Recognition",
+   "field": "비전·의료영상",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-01",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-03-08",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-04",
+    "end": "2027-10-06",
+    "extra": [
+     "10.14",
+     "10.15"
+    ],
+    "est": false
+   },
+   "place": {
+    "main": "온라인",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.icpr2027.com/web/dates",
+    "https://www.icpr2027.com/"
+   ]
+  },
+  {
+   "name": "ICCV 2027",
+   "round": null,
+   "fullName": "IEEE/CVF International Conference on Computer Vision",
+   "field": "비전",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": "oral"
+    },
+    {
+     "v": 2,
+     "kind": "spotlight"
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-04",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-03-11",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-03",
+    "end": "2027-10-07",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "홍콩",
+    "sub": "HKCEC",
+    "tba": false
+   },
+   "urls": [
+    "https://iccv.thecvf.com/Conferences/2027/Dates",
+    "https://iccv.thecvf.com/Conferences/2027",
+    "https://www.thecvf.com/"
+   ]
+  },
+  {
+   "name": "AVSS 2027",
+   "round": null,
+   "fullName": "IEEE International Conference on Advanced Visual and Signal-Based Systems",
+   "field": "비전",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-05",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "paper": {
+    "date": "2027-03-12",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "period": {
+    "start": "2027-07-19",
+    "end": "2027-07-21",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "마카오",
+    "sub": "University of Macau (잠정)",
+    "tba": false
+   },
+   "urls": [
+    "https://www.avss2027.org/"
+   ]
+  },
+  {
+   "name": "MobiCom 2027",
+   "round": "겨울",
+   "fullName": "Annual International Conference on Mobile Computing and Networking",
+   "field": "LiDAR·모바일시스템",
+   "cats": [
+    "lidar"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-06",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-03-13",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-18",
+    "end": "2027-10-22",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "그리스 아테네",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.sigmobile.org/mobicom/2027/cfp.html",
+    "https://www.sigmobile.org/mobicom/2027/",
+    "https://www.sigmobile.org/mobicom/2026/cfp.html"
+   ]
+  },
+  {
+   "name": "ISMAR 2027",
+   "round": null,
+   "fullName": "IEEE International Symposium on Mixed and Augmented Reality",
+   "field": "XR",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-08",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "paper": {
+    "date": "2027-03-15",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-11",
+    "end": "2027-10-15",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "일본 고베",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.ieeeismar.net/2027/call-for-papers/",
+    "https://www.ieeeismar.net/2027/",
+    "https://www.ismar.net/ismar_future/"
+   ]
+  },
+  {
+   "name": "IEEE VIS 2027",
+   "round": null,
+   "fullName": "IEEE Visualization Conference",
+   "field": "그래픽스·시각화",
+   "cats": [
+    "graphics"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-21",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-03-31",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-11-07",
+    "end": "2027-11-12",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 시카고",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+    "https://ieeevis.org/year/2027/welcome",
+    "https://ieeevis.org/year/2027/info/call-participation/call-for-participation/"
+   ]
+  },
+  {
+   "name": "ACM MM 2027",
+   "round": null,
+   "fullName": "ACM International Conference on Multimedia",
+   "field": "비전·멀티미디어",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-25",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-04-01",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-11-08",
+    "end": "2027-11-12",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "홍콩",
+    "sub": "AsiaWorld-Expo",
+    "tba": false
+   },
+   "urls": [
+    "https://2027.acmmm.org/",
+    "https://2026.acmmm.org/site/important-dates.html",
+    "https://2026.acmmm.org/site/cfp-guidelines.html"
+   ]
+  },
+  {
+   "name": "UIST 2027",
+   "round": null,
+   "fullName": "ACM Symposium on User Interface Software and Technology",
+   "field": "XR·인터랙션",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-03-31",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-04-07",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-26",
+    "end": "2027-10-29",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "오스트리아 빈",
+    "sub": "VIECON",
+    "tba": false
+   },
+   "urls": [
+    "https://uist.acm.org/2027/"
+   ]
+  },
+  {
+   "name": "SGP 2027",
+   "round": "2차",
+   "fullName": "Eurographics Symposium on Geometry Processing",
+   "field": "그래픽스",
+   "cats": [
+    "graphics"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-04-06",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "paper": {
+    "date": "2027-04-08",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "period": {
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "싱가포르",
+    "sub": "Suntec",
+    "tba": false
+   },
+   "urls": [
+    "https://sgp2027.github.io/call-for-papers.html",
+    "https://sgp2027.github.io/",
+    "https://igs2027singapore.github.io/"
+   ]
+  },
+  {
+   "name": "RSS 2027",
+   "round": null,
+   "fullName": "Robotics: Science and Systems",
+   "field": "LiDAR·로보틱스",
+   "cats": [
+    "lidar"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2026-12-04",
+    "est": false,
+    "note": "확장초록",
+    "text": null
+   },
+   "paper": {
+    "date": "2027-04-16",
+    "est": false,
+    "note": "초청 후",
+    "text": null
+   },
+   "period": {
+    "start": "2027-07-06",
+    "end": "2027-07-11",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "그리스 아테네",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://roboticsconference.org/information/cfp/",
+    "https://roboticsconference.org/"
+   ]
+  },
+  {
+   "name": "RAID 2027",
+   "round": null,
+   "fullName": "International Symposium on Research in Attacks, Intrusions and Defenses",
+   "field": "보안·공격방어",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-04-16",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-11",
+    "end": "2027-10-14",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미국 시카고",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://raid2027.org/",
+    "https://raid2026.org/call.html"
+   ]
+  },
+  {
+   "name": "CCS 2027",
+   "round": "2차",
+   "fullName": "ACM Conference on Computer and Communications Security",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-04-12",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "paper": {
+    "date": "2027-04-19",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-11",
+    "end": "2027-10-15",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 애틀랜타",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.sigsac.org/ccs/CCS2027/cfp.html",
+    "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md",
+    "https://www.sigsac.org/ccs/CCS2027/"
+   ]
+  },
+  {
+   "name": "ESORICS 2027",
+   "round": "2차",
+   "fullName": "European Symposium on Research in Computer Security",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미공지"
+   },
+   "paper": {
+    "date": "2027-04-20",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-09-13",
+    "end": "2027-09-17",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "오스트리아 빈",
+    "sub": "University of Vienna",
+    "tba": false
+   },
+   "urls": [
+    "https://www.esorics2027.org/call-for/papers",
+    "https://www.esorics2027.org/",
+    "https://www.esorics2027.org/home"
+   ]
+  },
+  {
+   "name": "KR 2027",
+   "round": null,
+   "fullName": "International Conference on Principles of Knowledge Representation and Reasoning",
+   "field": "생성·지식표현",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-04-23",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-04-28",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-09-21",
+    "end": "2027-09-24",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "아르헨티나 부에노스아이레스",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://kr.org/KR2027/call_main_track.html",
+    "https://kr.org/KR2027/",
+    "https://kr.org/KR2027/dates.html"
+   ]
+  },
+  {
+   "name": "ECAI 2027",
+   "round": null,
+   "fullName": "European Conference on Artificial Intelligence",
+   "field": "생성·AI",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-04-26",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-04-30",
+    "est": false,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-02",
+    "end": "2027-10-07",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "그리스 아테네",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://ecai2027.org/calls/main-track.html",
+    "https://ecai2027.org/",
+    "https://eurai.org/ecai"
+   ]
+  },
+  {
+   "name": "UbiComp 2027",
+   "round": "2차",
+   "fullName": "ACM International Joint Conference on Pervasive and Ubiquitous Computing",
+   "field": "XR·인터랙션",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-05-01",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-03",
+    "end": "2027-10-07",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "대한민국 서울",
+    "sub": "Grand Walkerhill",
+    "tba": false
+   },
+   "urls": [
+    "https://www.ubicomp.org/ubicomp-iswc-2027/",
+    "https://ubicomp.org/ubicomp-iswc-2026/iswc_author_guide/"
+   ]
+  },
+  {
+   "name": "NeurIPS 2027",
+   "round": null,
+   "fullName": "Conference on Neural Information Processing Systems",
+   "field": "생성·머신러닝",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": "oral"
+    },
+    {
+     "v": 2,
+     "kind": "spotlight"
+    }
+   ],
+   "abstract": {
+    "date": "2027-05-04",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-05-06",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-12-06",
+    "end": "2027-12-12",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "유럽",
+    "sub": "국가/도시 미발표",
+    "tba": true
+   },
+   "urls": [
+    "https://neurips.cc/Conferences/2026/Dates",
+    "https://neurips.cc/Conferences/FutureMeetings"
+   ]
+  },
+  {
+   "name": "NDSS 2028",
+   "round": "여름",
+   "fullName": "Network and Distributed System Security Symposium",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-05-06",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-03-22",
+    "end": "2028-03-26",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+    "https://www.ndss-symposium.org/"
+   ]
+  },
+  {
+   "name": "ACSAC 2027",
+   "round": null,
+   "fullName": "Annual Computer Security Applications Conference",
+   "field": "보안·응용",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-05-26",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-12-06",
+    "end": "2027-12-10",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 로스앤젤레스",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://www.acsac.org/",
+    "https://www.acsac.org/2026/submissions/papers/"
+   ]
+  },
+  {
+   "name": "SenSys 2028",
+   "round": "1차",
+   "fullName": "ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems",
+   "field": "LiDAR·센싱시스템",
+   "cats": [
+    "lidar"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-05-29",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-06-05",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-17",
+    "end": "2028-05-20",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://sensys.acm.org/2027/cfp.html",
+    "https://sensys.acm.org/2027/"
+   ]
+  },
+  {
+   "name": "Pacific Graphics 2027",
+   "round": null,
+   "fullName": "Pacific Conference on Computer Graphics and Applications",
+   "field": "그래픽스",
+   "cats": [
+    "graphics"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-06-01",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-06-08",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-10-10",
+    "end": "2027-10-13",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "홍콩",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://pacificgraphics2027.github.io/",
+    "https://pacificgraphics2026.github.io/cfp.html"
+   ]
+  },
+  {
+   "name": "S&P 2028",
+   "round": "1차",
+   "fullName": "IEEE Symposium on Security and Privacy",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-06-04",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-06-11",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-17",
+    "end": "2028-05-20",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://sp2027.ieee-security.org/cfpapers.html",
+    "https://sp2027.ieee-security.org/"
+   ]
+  },
+  {
+   "name": "VRST 2027",
+   "round": null,
+   "fullName": "ACM Symposium on Virtual Reality Software and Technology",
+   "field": "XR",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-06-17",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-06-24",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2027-11-16",
+    "end": "2027-11-18",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://vrst.acm.org/vrst2026/cfp/",
+    "https://vrst.acm.org/"
+   ]
+  },
+  {
+   "name": "AAAI 2028",
+   "round": null,
+   "fullName": "AAAI Conference on Artificial Intelligence",
+   "field": "생성·AI",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-07-21",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-07-28",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-02-16",
+    "end": "2028-02-23",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
+    "https://aaai.org/conference/aaai/aaai-27/"
+   ]
+  },
+  {
+   "name": "NDSS 2028",
+   "round": "가을",
+   "fullName": "Network and Distributed System Security Symposium",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-08-19",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-03-22",
+    "end": "2028-03-26",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+    "https://www.ndss-symposium.org/"
+   ]
+  },
+  {
+   "name": "IUI 2028",
+   "round": null,
+   "fullName": "ACM International Conference on Intelligent User Interfaces",
+   "field": "XR·인터랙션",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-08-13",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-08-20",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-02-08",
+    "end": "2028-02-11",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://iui.acm.org/2027/call-for-papers/",
+    "https://iui.acm.org/2027/"
+   ]
+  },
+  {
+   "name": "ASIACCS 2028",
+   "round": "1차",
+   "fullName": "ACM Asia Conference on Computer and Communications Security",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-08-21",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-07-12",
+    "end": "2028-07-16",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html",
+    "https://asiaccs2027.cityu.edu.mo/"
+   ]
+  },
+  {
+   "name": "IEEE VR 2028",
+   "round": null,
+   "fullName": "IEEE Conference on Virtual Reality and 3D User Interfaces",
+   "field": "XR",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-08-24",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-08-31",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-02-27",
+    "end": "2028-03-03",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://ieeevr.org/2027/contribute/papers/"
+   ]
+  },
+  {
+   "name": "CHI 2028",
+   "round": null,
+   "fullName": "ACM Conference on Human Factors in Computing Systems",
+   "field": "XR·인터랙션",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-09-10",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-08",
+    "end": "2028-05-12",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "남아프리카공화국 케이프타운",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://chi2028.acm.org/",
+    "https://chi2027.acm.org/authors/papers/"
+   ]
+  },
+  {
+   "name": "ICRA 2028",
+   "round": null,
+   "fullName": "IEEE International Conference on Robotics and Automation",
+   "field": "LiDAR·로보틱스",
+   "cats": [
+    "lidar"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "미발표"
+   },
+   "paper": {
+    "date": "2027-09-15",
+    "est": false,
+    "note": "잠정",
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-15",
+    "end": "2028-05-19",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "브라질 리우데자네이루",
+    "sub": "Riocentro (잠정)",
+    "tba": false
+   },
+   "urls": [
+    "https://www.ieee-ras.org/event/2028-ieee-international-conference-on-robotics-and-automation-icra-74101/",
+    "https://www.ieee-ras.org/wp-content/uploads/2026/10/Approved_Minutes_June_6th_2026.pdf",
+    "https://www.ieee-ras.org/event/2028-ieee-international-conference-on-robotics-and-automation-icra-64236/"
+   ]
+  },
+  {
+   "name": "FC 2028",
+   "round": null,
+   "fullName": "Financial Cryptography and Data Security",
+   "field": "보안·금융",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-09-17",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-02-08",
+    "end": "2028-02-12",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://fc27.ifca.ai/cfp.html",
+    "https://fc27.ifca.ai/"
+   ]
+  },
+  {
+   "name": "Eurographics 2028",
+   "round": null,
+   "fullName": "Annual Conference of the European Association for Computer Graphics",
+   "field": "그래픽스",
+   "cats": [
+    "graphics"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-09-25",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-10-01",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-10",
+    "end": "2028-05-14",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "스페인 사라고사 (잠정)",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://eg2027.isti.cnr.it/call-for-papers/",
+    "https://www.eg.org/wp/eurographics-annual-conference/"
+   ]
+  },
+  {
+   "name": "AISTATS 2028",
+   "round": null,
+   "fullName": "International Conference on Artificial Intelligence and Statistics",
+   "field": "생성·통계학습",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-09-29",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-10-06",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-03",
+    "end": "2028-05-06",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://virtual.aistats.org/Conferences/2027/CallForPapers",
+    "https://virtual.aistats.org/Conferences/2027/Dates"
+   ]
+  },
+  {
+   "name": "AAMAS 2028",
+   "round": null,
+   "fullName": "International Conference on Autonomous Agents and Multiagent Systems",
+   "field": "생성·에이전트",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-10-01",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-10-08",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-03",
+    "end": "2028-05-07",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/"
+   ]
+  },
+  {
+   "name": "SenSys 2028",
+   "round": "2차",
+   "fullName": "ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems",
+   "field": "LiDAR·센싱시스템",
+   "cats": [
+    "lidar"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-10-29",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-11-05",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-17",
+    "end": "2028-05-20",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://sensys.acm.org/2027/cfp.html",
+    "https://sensys.acm.org/2027/"
+   ]
+  },
+  {
+   "name": "CVPR 2028",
+   "round": null,
+   "fullName": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "field": "비전",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": "oral"
+    },
+    {
+     "v": 2,
+     "kind": "spotlight"
+    }
+   ],
+   "abstract": {
+    "date": "2027-11-10",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-11-16",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-06-20",
+    "end": "2028-06-24",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://cvpr.thecvf.com/Conferences/2027/Dates",
+    "https://cvpr.thecvf.com/",
+    "https://www.thecvf.com/"
+   ]
+  },
+  {
+   "name": "S&P 2028",
+   "round": "2차",
+   "fullName": "IEEE Symposium on Security and Privacy",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 4,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-11-10",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-11-17",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-05-17",
+    "end": "2028-05-20",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://sp2027.ieee-security.org/cfpapers.html",
+    "https://sp2027.ieee-security.org/"
+   ]
+  },
+  {
+   "name": "SoCG 2028",
+   "round": null,
+   "fullName": "International Symposium on Computational Geometry",
+   "field": "그래픽스·계산기하",
+   "cats": [
+    "graphics"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-11-25",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-12-02",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-06-21",
+    "end": "2028-06-25",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "오스트리아 빈",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://cgweek27.computational-geometry.org/contribute/",
+    "https://cgweek27.computational-geometry.org/",
+    "https://computational-geometry.org/cg-week/documents/"
+   ]
+  },
+  {
+   "name": "MobiSys 2028",
+   "round": null,
+   "fullName": "ACM International Conference on Mobile Systems, Applications, and Services",
+   "field": "LiDAR·센싱시스템",
+   "cats": [
+    "lidar"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-11-27",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-12-04",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-06-21",
+    "end": "2028-06-25",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://www.sigmobile.org/mobisys/2027/call_for_papers/",
+    "https://www.sigmobile.org/mobisys/2027/"
+   ]
+  },
+  {
+   "name": "ASIACCS 2028",
+   "round": "2차",
+   "fullName": "ACM Asia Conference on Computer and Communications Security",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-12-11",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-07-12",
+    "end": "2028-07-16",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html",
+    "https://asiaccs2027.cityu.edu.mo/"
+   ]
+  },
+  {
+   "name": "ICAPS 2028",
+   "round": null,
+   "fullName": "International Conference on Automated Planning and Scheduling",
+   "field": "생성·계획",
+   "cats": [
+    "genai"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2027-12-07",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2027-12-14",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-06-27",
+    "end": "2028-07-02",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://icaps27.icaps-conference.org/news",
+    "https://icaps27.icaps-conference.org/",
+    "https://icaps27.icaps-conference.org/calls/cfp/"
+   ]
+  },
+  {
+   "name": "IFIP SEC 2028",
+   "round": null,
+   "fullName": "IFIP International Information Security and Privacy Conference",
+   "field": "보안",
+   "cats": [
+    "security"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음*"
+   },
+   "paper": {
+    "date": "2027-12-15",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-06-14",
+    "end": "2028-06-16",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://ifipsec.org/dates.html",
+    "https://ifipsec.org/"
+   ]
+  },
+  {
+   "name": "ECCV 2028",
+   "round": null,
+   "fullName": "European Conference on Computer Vision",
+   "field": "비전",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 2,
+     "kind": "oral"
+    },
+    {
+     "v": 1,
+     "kind": "spotlight"
+    }
+   ],
+   "abstract": {
+    "date": "2028-02-26",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2028-03-05",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-09-08",
+    "end": "2028-09-12",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://eccv.ecva.net/Conferences/2026/Dates",
+    "https://eccv.ecva.net/Conferences/2026",
+    "https://www.ecva.net/"
+   ]
+  },
+  {
+   "name": "ACCV 2028",
+   "round": null,
+   "fullName": "Asian Conference on Computer Vision",
+   "field": "비전",
+   "cats": [
+    "vision"
+   ],
+   "bk": [
+    {
+     "v": 1,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": "2028-07-03",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "paper": {
+    "date": "2028-07-05",
+    "est": true,
+    "note": null,
+    "text": null
+   },
+   "period": {
+    "start": "2028-12-14",
+    "end": "2028-12-18",
+    "extra": null,
+    "est": true
+   },
+   "place": {
+    "main": "미발표",
+    "sub": null,
+    "tba": true
+   },
+   "urls": [
+    "https://accv2026.org/submissions/author-guidelines/",
+    "https://accv2026.org/"
+   ]
+  },
+  {
+   "name": "CSCW 2027",
+   "round": null,
+   "fullName": "ACM SIGCHI Conference on Computer-Supported Cooperative Work & Social Computing",
+   "field": "XR·인터랙션",
+   "cats": [
+    "xr"
+   ],
+   "bk": [
+    {
+     "v": 3,
+     "kind": null
+    }
+   ],
+   "abstract": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "없음"
+   },
+   "paper": {
+    "date": null,
+    "est": false,
+    "note": null,
+    "text": "상시 접수"
+   },
+   "period": {
+    "start": "2027-10-16",
+    "end": "2027-10-20",
+    "extra": null,
+    "est": false
+   },
+   "place": {
+    "main": "미국 필라델피아",
+    "sub": null,
+    "tba": false
+   },
+   "urls": [
+    "https://cscw.acm.org/2027/submit/",
+    "https://cscw.acm.org/2027/",
+    "https://cscw.acm.org/2027/attend/"
+   ]
+  }
+ ]
+}

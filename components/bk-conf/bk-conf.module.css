@@ -1,0 +1,282 @@
+/* BK 인정 학회 제출 일정 전용 스타일.
+   팔레트는 globals.css 의 --color-* 변수를 쓰고, 분야 색만 포스터 PDF 의 값을 가져왔다.
+   검색·필터(.bar) -> 표 머리글(thead) -> 연도 띠(.year) 순서로 화면 위에 쌓여 고정된다. */
+
+.page {
+  --bar-h: 118px;          /* 실제 높이는 ScheduleBoard 가 재서 넣는다 */
+  --head-h: 38px;
+  --year-h: 32px;
+  --zebra: #f5f6f8;
+  --band: #1b263b;
+  --band-fg: #ffffff;
+  --cat-vision: #0072b2;
+  --cat-graphics: #00805d;
+  --cat-security: #5a6472;
+  --cat-genai: #a8467e;
+  --cat-xr: #a06a00;
+  --cat-lidar: #c84f00;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad) 88px;
+  font-variant-numeric: tabular-nums;
+}
+:global([data-theme="dark"]) .page {
+  --zebra: #171616;
+  --band-fg: #e0e1dd;
+  --cat-vision: #4aa3dc;
+  --cat-graphics: #35ab88;
+  --cat-security: #93a0b1;
+  --cat-genai: #d57fb0;
+  --cat-xr: #cf9a37;
+  --cat-lidar: #ec8246;
+}
+
+/* ---------- 고정 영역 ---------- */
+.bar { position: sticky; top: 0; z-index: 30; background: var(--color-bg); padding: 18px 0 10px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+.head h1 { margin: 0; font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.25; letter-spacing: -.02em; font-weight: 700; }
+.files { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; font-size: .82rem; color: var(--color-muted); }
+.files b { font-weight: 600; color: var(--color-text); }
+.files a { text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 3px; }
+.files a:hover { text-decoration-color: currentColor; }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+.search {
+  flex: 0 1 250px;
+  min-width: 180px;
+  height: 36px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: .88rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-muted);
+  border-radius: 10px;
+}
+.search::placeholder { color: var(--color-muted); opacity: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  font: inherit;
+  font-size: .82rem;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.chip:hover { border-color: var(--color-accent); }
+.chip[aria-pressed="true"] { font-weight: 600; background: var(--color-accent-soft); border-color: var(--color-accent); }
+.count { margin: 0 0 0 auto; font-size: .84rem; color: var(--color-muted); white-space: nowrap; }
+.count b { font-weight: 600; color: var(--color-text); }
+.reset {
+  margin-left: 10px;
+  padding: 2px 0;
+  font: inherit;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.search:focus-visible, .chip:focus-visible, .sort:focus-visible, .reset:focus-visible, .page a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 분야 색 ---------- */
+.sq { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--cat); }
+.sq[data-cat="vision"] { --cat: var(--cat-vision); }
+.sq[data-cat="graphics"] { --cat: var(--cat-graphics); }
+.sq[data-cat="security"] { --cat: var(--cat-security); }
+.sq[data-cat="genai"] { --cat: var(--cat-genai); }
+.sq[data-cat="xr"] { --cat: var(--cat-xr); }
+.sq[data-cat="lidar"] { --cat: var(--cat-lidar); }
+
+/* ---------- 정렬 버튼 ---------- */
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.sort:hover, .sortOn { color: var(--color-text); }
+.sortOn { font-weight: 700; }
+.tri { width: 8px; height: 12px; fill: var(--color-muted); opacity: .45; }
+.sortOn .tri { opacity: 1; }
+.sortOn .tri path { opacity: .35; }
+.sortOn .tri .triOn { fill: var(--color-text); opacity: 1; }
+.sortRow { display: none; }
+
+/* ---------- 표: 열 순서는 포스터와 같다 ---------- */
+.table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .9rem; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.hRail { width: 5.8%; }
+.hPaper { width: 12.2%; }
+.hAbs { width: 13.6%; }
+.hName { width: 18%; }
+.hField { width: 13.2%; }
+.hIf { width: 10%; }
+.hPeriod { width: 15.4%; }
+.hPlace { width: 11.8%; }
+.table thead th {
+  position: sticky;
+  top: var(--bar-h);
+  z-index: 20;
+  height: var(--head-h);
+  padding: 0 8px;
+  text-align: left;
+  font-size: .8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-muted);
+  background: var(--color-bg);
+  border-bottom: 2px solid var(--band);
+}
+.table .year {
+  position: sticky;
+  top: calc(var(--bar-h) + var(--head-h));
+  z-index: 10;
+  height: var(--year-h);
+  padding: 0 10px;
+  text-align: left;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--band-fg);
+  background: var(--band);
+}
+.row td { height: 42px; padding: 5px 8px; vertical-align: middle; border-top: 1px solid var(--color-rule); }
+.alt td { background: var(--zebra); }
+.first td, .rail { border-top: 2px solid var(--color-text); }
+.yearBody + .group .first td, .yearBody + .group .rail,
+thead + .group .first td, thead + .group .rail { border-top: 0; }
+.rail { padding: 0; text-align: left; vertical-align: top; }
+.railIn {
+  position: sticky;
+  top: calc(var(--bar-h) + var(--head-h) + var(--year-h));
+  display: block;
+  padding: 5px 0 6px;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.noYear .railIn { top: calc(var(--bar-h) + var(--head-h)); }
+.railIn small { margin-left: 1px; font-size: .82rem; }
+
+.paperDate { font-size: 1.12rem; font-weight: 700; letter-spacing: -.01em; }
+.absDate { font-weight: 500; }
+.wd { margin-left: 5px; font-size: .76rem; color: var(--color-muted); }
+.yr { margin-right: 4px; font-size: .78em; font-weight: 500; color: var(--color-muted); }
+.est {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: .66rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--color-muted);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 55%, transparent);
+  border-radius: 4px;
+  vertical-align: .1em;
+}
+.note { margin-left: 6px; font-size: .74rem; color: var(--color-muted); }
+.muted { color: var(--color-muted); }
+.sub { display: block; font-size: .76rem; line-height: 1.3; color: var(--color-muted); }
+.cName a { font-size: 1.02rem; font-weight: 600; letter-spacing: -.005em; color: var(--color-text); }
+.round { margin-left: 7px; font-size: .8rem; color: var(--color-muted); white-space: nowrap; }
+.full { display: block; margin-top: 2px; font-size: .76rem; line-height: 1.35; color: var(--color-muted); }
+.mark { color: inherit; background: color-mix(in srgb, var(--cat-xr) 30%, transparent); border-radius: 2px; }
+.cField .sq { margin-right: 8px; }
+.if1 { font-size: 1.05rem; font-weight: 700; }
+.if2 { margin-left: 8px; font-weight: 600; color: var(--color-muted); }
+.cIf { white-space: nowrap; }
+.cIf small { margin-left: 2px; font-size: .7rem; font-weight: 500; color: var(--color-muted); }
+.cPaper, .cAbs, .cPeriod { white-space: nowrap; }
+.cellLabel { display: none; }
+
+.empty { margin: 0; padding: 56px 0; text-align: center; color: var(--color-muted); }
+.empty .reset { margin-left: 4px; }
+.foot { margin-top: 0; padding-top: 16px; border-top: 2px solid var(--color-text); font-size: .8rem; line-height: 1.7; color: var(--color-muted); }
+.foot p { margin: 0; }
+.foot b { font-weight: 600; color: var(--color-text); }
+
+/* ---------- 노트북 폭: 여백과 글자를 조금 줄여 한 줄에 담는다.
+   좁은 화면: 행을 두 줄로 접고, 정렬 버튼은 고정 영역으로 옮긴다 ---------- */
+@media (max-width: 1400px) {
+  .page { padding-inline: 28px; }
+  .table { font-size: .86rem; }
+  .cAbs .note { display: block; margin-left: 0; }
+}
+@media (max-width: 1180px) {
+  .page { --head-h: 0px; --rail-w: 58px; }
+  .bar { padding: 14px 0 8px; border-bottom: 2px solid var(--band); }
+  .sortRow { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 8px; font-size: .82rem; color: var(--color-muted); }
+  .table thead { display: none; }
+  .table, .table .year { display: block; }
+  .table .year { line-height: var(--year-h); }
+  .yearBody, .yearBody tr { display: contents; }
+
+  .group { display: block; position: relative; min-height: 58px; padding-left: var(--rail-w); border-top: 2px solid var(--color-text); }
+  .yearBody + .group, thead + .group { border-top: 0; }
+  .rail { position: absolute; left: 0; top: 0; bottom: 0; width: var(--rail-w); border-top: 0; }
+  .row {
+    display: grid;
+    grid-template: "paper name field bk" "abs period place place" / 176px minmax(0, 1.25fr) minmax(0, 1fr) 124px;
+    gap: 3px 14px;
+    align-items: baseline;
+    padding: 9px 10px;
+  }
+  .row + .row { border-top: 1px solid var(--color-rule); }
+  .row td { height: auto; padding: 0; border-top: 0; background: none; }
+  .row.alt { background: var(--zebra); }
+  .cPaper { grid-area: paper; }
+  .cAbs { grid-area: abs; }
+  .cName { grid-area: name; }
+  .cField { grid-area: field; }
+  .cIf { grid-area: bk; text-align: right; }
+  .cPeriod { grid-area: period; }
+  .cPlace { grid-area: place; }
+  .cAbs, .cField, .cPeriod, .cPlace { font-size: .84rem; }
+  .cAbs { white-space: normal; }                  /* '확장초록'처럼 긴 말만 다음 줄로 넘긴다 */
+  .cAbs .note { display: inline-block; margin-left: 6px; }
+  .cPlace .sub { display: inline; margin-left: 6px; }
+  .cellLabel { display: inline; margin-right: 6px; font-size: .74rem; font-weight: 400; color: var(--color-muted); }
+}
+
+@media (max-width: 680px) {
+  .page { --rail-w: 42px; padding-inline: var(--page-pad); }
+  .bar { margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad); border-bottom: 0; }
+  .files { gap: 0 12px; font-size: .76rem; }
+  .tools { gap: 8px 12px; margin-top: 8px; }
+  .search { flex: 1 1 160px; font-size: 16px; }   /* 16px 미만이면 iOS 가 입력할 때 화면을 확대한다 */
+  .chips { order: 3; flex: 1 0 100%; flex-wrap: nowrap; margin: 0 calc(-1 * var(--page-pad)); padding: 2px var(--page-pad); overflow-x: auto; scrollbar-width: none; }
+  .chip { flex: none; }
+  .sortRow { gap: 0 14px; margin-top: 6px; }
+  .railIn { font-size: 1.25rem; }
+  .row { grid-template: "paper bk" "name name" "field abs" "period place" / minmax(0, 1.06fr) minmax(0, 1fr); gap: 3px 6px; padding: 10px 6px; }
+  .cAbs, .cField, .cPeriod, .cPlace { font-size: .8rem; }
+  .cAbs .note, .row .est { margin-left: 4px; }
+  .cellLabel { margin-right: 4px; }
+}
+
+@media (max-width: 380px) {
+  .row { grid-template-columns: minmax(max-content, 1.06fr) minmax(0, 1fr); }
+}
+
+/* 화면이 낮으면(가로로 든 휴대폰) 고정 영역이 목록을 가리므로 고정을 푼다 */
+@media (max-height: 460px) {
+  .bar, .table thead th, .table .year, .railIn { position: static; }
+}
