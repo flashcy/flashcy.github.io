@@ -177,7 +177,25 @@ const ko = {
     field: '분야', bk: 'BK 인정 IF (CCF)', period: '학회 기간', place: '장소',
   },
   sortShort: { paper: 'Paper 마감', period: '학회 기간', name: '학회명', bk: 'BK IF (CCF)' },
+  sortTiny: { paper: '마감', period: '기간', name: '학회명', bk: 'IF' },
   due: '마감',
+  paperLabel: 'Paper',
+  abstractLabel: 'Abstract',
+  close: '닫기',
+  less: '간략히',
+  ifKind: 'IF 구분',
+  clear: '검색어 지우기',
+  searchShort: '검색',
+  filterShort: '필터와 정렬',
+  show: (n: number): string => `${n}건 보기`,
+  timeline: {
+    title: '타임라인',
+    today: '오늘',
+    due: '논문 마감',
+    event: '학회 기간',
+    abstract: 'Abstract 마감',
+    overview: '전체 기간에서 위치 이동',
+  },
   est: '예상',
   venue: '개최지',
   official: '공식 페이지',
@@ -188,9 +206,10 @@ const ko = {
       ['없음', '별도 Abstract 마감 없음'], ['없음*', '전회 기준으로 없음'], ['미공지 / 미발표', '공식 발표 전'],
       ['예상', '공식 발표 전이라 전회 일정으로 추정한 날짜'], ['잠정', '공식 사이트에 나왔지만 바뀔 수 있는 날짜'],
     ] as [string, string][],
-    time: '마감 시각과 시간대(AoE 등)는 각 학회 CFP에서 확인하세요. 연도가 붙은 Abstract 날짜는 Paper 마감과 해가 다릅니다.',
+    time: '마감 시각과 시간대(AoE 등)는 각 학회 CFP에서 확인하세요.',
+    absYear: '연도가 붙은 Abstract 날짜는 Paper 마감과 해가 다릅니다.',
     ccf: (edition: string) =>
-      `BK 인정 IF 옆 괄호는 중국컴퓨터학회(CCF) 추천 목록 ${edition}의 등급입니다. 괄호가 없으면 목록에 없는 학회입니다. 정렬은 BK 인정 IF만 보며, oral과 spotlight로 나뉜 학회는 oral 값을 씁니다.`,
+      `CCF는 중국컴퓨터학회 추천 목록 ${edition}의 등급입니다. 등급이 없으면 목록에 없는 학회입니다. 정렬은 BK 인정 IF만 보며, oral과 spotlight로 나뉜 학회는 oral 값을 씁니다.`,
     files: '',
   },
 };
@@ -215,7 +234,25 @@ const en: Ui = {
     field: 'Field', bk: 'BK IF (CCF)', period: 'Conference dates', place: 'Location',
   },
   sortShort: { paper: 'Deadline', period: 'Dates', name: 'Name', bk: 'BK IF (CCF)' },
+  sortTiny: { paper: 'Deadline', period: 'Dates', name: 'Name', bk: 'IF' },
   due: 'due',
+  paperLabel: 'Paper',
+  abstractLabel: 'Abstract',
+  close: 'Close',
+  less: 'Show less',
+  ifKind: 'IF by type',
+  clear: 'Clear search',
+  searchShort: 'Search',
+  filterShort: 'Filter and sort',
+  show: (n) => `Show ${n}`,
+  timeline: {
+    title: 'Timeline',
+    today: 'Today',
+    due: 'Paper deadlines',
+    event: 'Conference dates',
+    abstract: 'Abstract deadline',
+    overview: 'Move within the full period',
+  },
   est: 'Est.',
   venue: 'Location',
   official: 'official page',
@@ -226,9 +263,10 @@ const en: Ui = {
       ['None', 'no separate abstract deadline'], ['None*', 'none in the previous edition'], ['TBA', 'not officially announced yet'],
       ['Est.', 'not announced yet, estimated from the previous edition'], ['Tentative', 'posted on the official site but may change'],
     ],
-    time: 'Check each CFP for the exact time and time zone (such as AoE). An abstract date shown with a year falls in a different year from its paper deadline.',
+    time: 'Check each CFP for the exact time and time zone (such as AoE).',
+    absYear: 'An abstract date shown with a year falls in a different year from its paper deadline.',
     ccf: (edition) =>
-      `BK IF is the impact factor assigned by the Korean BK21 program. The letter in parentheses is the rank in the China Computer Federation (CCF) list, ${edition}. No letter means the conference is not on that list. Sorting uses BK IF only, and the oral value where oral and spotlight differ.`,
+      `BK IF is the impact factor assigned by the Korean BK21 program. CCF is the rank in the China Computer Federation list, ${edition}. No rank means the conference is not on that list. Sorting uses BK IF only, and the oral value where oral and spotlight differ.`,
     files: 'The Excel and PDF files are in Korean.',
   },
 };
@@ -252,7 +290,25 @@ const zh: Ui = {
     field: '领域', bk: 'BK 认定 IF (CCF)', period: '会议日期', place: '地点',
   },
   sortShort: { paper: '论文截止', period: '会议日期', name: '会议名称', bk: 'BK IF (CCF)' },
+  sortTiny: { paper: '截止', period: '会期', name: '名称', bk: 'IF' },
   due: '截止',
+  paperLabel: '论文',
+  abstractLabel: '摘要',
+  close: '关闭',
+  less: '收起',
+  ifKind: 'IF 区分',
+  clear: '清除搜索',
+  searchShort: '搜索',
+  filterShort: '筛选和排序',
+  show: (n) => `查看 ${n} 条`,
+  timeline: {
+    title: '时间轴',
+    today: '今天',
+    due: '论文截止',
+    event: '会议日期',
+    abstract: '摘要截止',
+    overview: '在全部时间范围内移动',
+  },
   est: '预计',
   venue: '地点',
   official: '官方页面',
@@ -263,9 +319,10 @@ const zh: Ui = {
       ['无', '没有单独的摘要截止日期'], ['无*', '上一届没有单独的摘要截止日期'], ['未公布', '官方尚未公布'],
       ['预计', '官方尚未公布，按上一届日程推算的日期'], ['暂定', '官网已公布但可能变动的日期'],
     ],
-    time: '截止的具体时刻和时区（如 AoE）请以各会议的 CFP 为准。带年份的摘要日期与论文截止不在同一年。',
+    time: '截止的具体时刻和时区（如 AoE）请以各会议的 CFP 为准。',
+    absYear: '带年份的摘要日期与论文截止不在同一年。',
     ccf: (edition) =>
-      `BK IF 是韩国 BK21 项目认定的影响因子。括号内为中国计算机学会（CCF）推荐目录${edition}的等级，没有括号表示该会议不在目录中。排序只依据 BK IF；区分 oral 和 spotlight 的会议取 oral 的数值。`,
+      `BK IF 是韩国 BK21 项目认定的影响因子。CCF 是中国计算机学会推荐目录${edition}的等级，没有等级表示该会议不在目录中。排序只依据 BK IF；区分 oral 和 spotlight 的会议取 oral 的数值。`,
     files: 'Excel 和 PDF 文件为韩文版。',
   },
 };
@@ -282,6 +339,9 @@ const HANGUL = /[가-힣]/;
 export function locale(lang: Lang) {
   const i = lang === 'en' ? 0 : 1;
   const pick = (dict: Record<string, Pair>, key: string) => (lang === 'ko' ? key : dict[key]?.[i] ?? key);
+
+  /** 엑셀에는 '상시 접수'로 적지만 페이지에는 '상시'로 줄여 보인다 */
+  const word = (t: string) => (lang === 'ko' && t === '상시 접수' ? '상시' : pick(WORDS, t));
 
   /* 날짜는 시간대에 흔들리지 않게 문자열을 직접 나눈다 */
   const md = (iso: string) => {
@@ -321,7 +381,13 @@ export function locale(lang: Lang) {
     fullDate: (iso: string) => (lang === 'en' ? `${md(iso)}, ${iso.slice(0, 4)}` : iso.replaceAll('-', '.')),
     year: (y: string) => (lang === 'en' ? y : `${y}${lang === 'zh' ? '年' : '년'}`),
     month: (m: number) => (lang === 'en' ? { text: MONTH_EN[m - 1], unit: '' } : { text: String(m), unit: lang === 'zh' ? '月' : '월' }),
-    word: (t: string) => pick(WORDS, t),
+    yearMonth: (iso: string) => {
+      const m = Number(iso.slice(5, 7));
+      return { ko: `${iso.slice(0, 4)}년 ${m}월`, en: `${MONTH_EN[m - 1]} ${iso.slice(0, 4)}`, zh: `${iso.slice(0, 4)}年${m}月` }[lang];
+    },
+    word,
+    /** 휴대폰의 날짜 칸처럼 좁은 자리에 쓰는 짧은 말 */
+    tag: (t: string) => (lang === 'en' && t === '잠정' ? 'Tent.' : lang === 'zh' && t === '상시 접수' ? '滚动' : word(t)),
     round: (t: string) => {
       const m = /^(\d+)차$/.exec(t);
       if (lang === 'ko') return t;
@@ -338,6 +404,25 @@ export function locale(lang: Lang) {
   };
 }
 export type Locale = ReturnType<typeof locale>;
+
+/** 자세히 볼 때의 한 줄 표기. 휴대폰 목록에서 펼친 칸과 타임라인 카드가 함께 쓴다 */
+export function facts(r: Row, L: Locale) {
+  const mark = (t: string | null) => (t ? ` (${t})` : '');
+  const est = (on: boolean) => (on ? L.ui.est : null);
+  const day = (d: Row['abstract']) =>
+    d.date ? `${L.fullDate(d.date)} ${L.weekday(d.date)}${mark(est(d.est) ?? (d.note && L.word(d.note)))}` : d.text ? L.word(d.text) : '';
+  const { start, end, extra } = r.period;
+  const span = L.lang === 'en'
+    ? `${L.range(start, end)}, ${end.slice(0, 4)}`
+    : `${L.fullDate(start)}–${L.fullDate(end).slice(start.slice(0, 4) === end.slice(0, 4) ? 5 : 0)}`;
+  return {
+    paper: day(r.paper),
+    abstract: day(r.abstract),
+    period: `${span}${extra ? ` + ${L.extra(extra)}` : ''}${mark(est(r.period.est))}`,
+    /** oral 과 spotlight 로 나뉜 IF. 나뉘지 않으면 숫자만 나온다 */
+    impact: r.bk.map((b) => (b.kind ? `${b.v} ${b.kind}` : b.v)).join(' / '),
+  };
+}
 
 /** 영어나 중국어로 옮기지 못해 한글이 그대로 남는 값. 빌드할 때 알려 준다 */
 export function untranslated(rows: Row[], fields: { label: string }[]) {

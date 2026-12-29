@@ -1,0 +1,115 @@
+/* /bk-conf 타임라인. 색 변수(--cat-*, --zebra)는 bk-conf.module.css 의 .page 에서 온다. */
+
+.panel {
+  --tl-line: #dfe3e8;
+  position: fixed; inset: auto 0 0; z-index: 140; display: flex; flex-direction: column;
+  height: min(860px, 86dvh); padding: 0 28px env(safe-area-inset-bottom);
+  color: var(--color-text); background: var(--color-bg);
+  border-top: 1px solid var(--tl-line); border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgba(13, 27, 42, .2);
+  animation: up .26s cubic-bezier(.2, .8, .3, 1);
+}
+:global([data-theme="dark"]) .panel { --tl-line: #283142; box-shadow: 0 -10px 40px #000; }
+@keyframes up { from { transform: translateY(60px); opacity: 0; } }
+
+.head { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.head h2 { flex: none; margin: 0 6px 0 0; white-space: nowrap; font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
+.panel button { font: inherit; color: inherit; cursor: pointer; }
+.panel :is(button, a, [tabindex]):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.close { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; margin-left: auto; padding: 0; background: none; border: 0; border-radius: 50%; }
+.close:hover { background: var(--color-accent-soft); }
+.close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.chips { display: flex; flex: 0 1 auto; gap: 6px; min-width: 0; margin-left: 8px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+.chips button { display: inline-flex; flex: none; align-items: center; gap: 7px; height: 30px; padding: 0 11px; font-size: .82rem; white-space: nowrap; background: none; border: 1px solid var(--tl-line); border-radius: 99px; }
+.chips button[aria-pressed="true"] { font-weight: 600; background: var(--color-accent-soft); border-color: var(--color-accent); }
+.chips i, .cardName i { flex: none; width: 10px; height: 10px; background: var(--cat); border-radius: 2px; }
+
+/* ---------- 그림 ---------- */
+.scroller { position: relative; flex: 1; min-height: 0; overflow: hidden auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; scrollbar-width: thin; border-block: 1px solid var(--tl-line); }
+.scroller:active { cursor: grabbing; }
+.plot { position: relative; overflow: clip; }
+.grid, .gridMinor, .off, .today { position: absolute; top: 0; bottom: 0; left: 0; pointer-events: none; }
+.grid { border-left: 1px solid var(--tl-line); }
+.gridMinor { border-left: 1px solid color-mix(in srgb, var(--tl-line) 55%, transparent); }
+.off { background: var(--zebra); }
+.axis { position: sticky; top: 0; z-index: 5; height: 46px; overflow: hidden; background: var(--color-bg); border-bottom: 1px solid var(--tl-line); font-variant-numeric: tabular-nums; }
+.axis b, .axis span { position: absolute; left: 0; padding-left: 6px; white-space: nowrap; }
+.axis b { top: 4px; overflow: hidden; font-size: .84rem; font-weight: 700; }
+.axis span { bottom: 5px; font-size: .78rem; color: var(--color-muted); }
+.track { position: absolute; left: 0; z-index: 3; background: var(--color-bg); display: flex; align-items: center; gap: 6px; height: 30px; margin: 0; padding: 0 8px 0 6px; font-size: .8rem; font-weight: 700; pointer-events: none; transition: top .25s ease; }
+.track small { font-size: .78rem; font-weight: 500; color: var(--color-muted); }
+.today { z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; width: 0; border-left: 2px solid var(--color-text); }
+.today span { position: sticky; bottom: 0; align-self: flex-start; padding: 2px 7px; font-size: .74rem; font-weight: 600; white-space: nowrap; color: var(--color-bg); background: var(--color-text); border-radius: 0 6px 0 0; }
+.today[data-flip] span { align-self: flex-end; border-radius: 6px 0 0 0; }
+.none { position: sticky; left: 0; padding-top: 120px; text-align: center; color: var(--color-muted); }
+
+.panel .due, .panel .event { position: absolute; left: 0; z-index: 3; display: block; padding: 0; cursor: pointer; background: none; border: 0; transition: top .25s ease, opacity .15s ease; }
+.due[data-dim], .event[data-dim] { opacity: .35; }
+.due[data-on="true"], .event[data-on="true"] { z-index: 4; }
+.due::before { content: ""; position: absolute; inset: 0 0 0 -10px; }       /* 점보다 넓은 누름 자리 */
+.dot, .abs, .link, .bar { position: absolute; top: 50%; }
+.dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: var(--cat); border: 2px solid var(--cat); border-radius: 50%; box-shadow: 0 0 0 2px var(--color-bg); }
+.due[data-est] .dot { background: var(--color-bg); }
+.abs { left: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--cat); border: 1.5px solid var(--cat); transform: rotate(45deg); }
+.abs[data-est] { background: var(--color-bg); }
+.link { left: 0; height: 2px; margin-top: -1px; background: color-mix(in srgb, var(--cat) 45%, transparent); }
+.bar { left: 0; height: 16px; margin-top: -8px; background: color-mix(in srgb, var(--cat) 26%, var(--color-bg)); border: 1.5px solid var(--cat); border-radius: 5px; }
+.event[data-est] .bar { background: var(--color-bg); border-style: dashed; }
+.event[data-on="true"] .bar, .due[data-on="true"] .dot { outline: 2px solid var(--color-text); outline-offset: 1px; }
+.label { position: absolute; top: 50%; font-size: 12.5px; font-weight: 600; line-height: 1.25; text-align: left; white-space: nowrap; transform: translateY(-50%); text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg); }
+.label small { display: block; font-size: 12px; font-weight: 400; color: var(--color-muted); }
+.label:has(small) { font-size: 13.5px; }
+.event:has(small) .bar { height: 38px; margin-top: -19px; }
+.event .label { text-shadow: none; }
+.label[data-on-line] { padding-right: 6px; background: var(--color-bg); }
+
+/* ---------- 자세히 ---------- */
+.card { position: absolute; z-index: 20; width: 300px; max-width: calc(100% - 16px); padding: 13px 15px; font-size: .84rem; line-height: 1.5; pointer-events: none; background: var(--color-card-bg); border: 1px solid var(--tl-line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, .2); }
+.card[data-pinned] { pointer-events: auto; border-color: var(--color-accent); }
+.card p { margin: 0; }
+.cardName { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; font-weight: 700; }
+.cardName button { margin: -6px -8px -6px auto; padding: 0 10px; font-size: 1.4rem; line-height: 34px; background: none; border: 0; }
+.cardFull { margin-top: 2px !important; font-size: .78rem; line-height: 1.4; color: var(--color-muted); }
+.card dl { margin: 8px 0 0; }
+.card dl > div { display: grid; grid-template-columns: minmax(86px, max-content) 1fr; gap: 1px 12px; padding: 5px 0; border-top: 1px solid var(--tl-line); }
+.card dt { color: var(--color-muted); }
+.card dd { margin: 0; }
+.card .round { font-weight: 600; color: var(--color-text); }
+.card a { display: inline-block; margin-top: 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 전체 기간과 범례 ---------- */
+.overview { position: relative; flex: none; height: 30px; margin-top: 10px; overflow: hidden; background: var(--zebra); border-radius: 8px; cursor: pointer; touch-action: none; }
+.overview i { position: absolute; bottom: 4px; width: 2px; height: 9px; margin-left: -1px; background: var(--color-muted); opacity: .6; }
+.overview b { position: absolute; top: 2px; height: 14px; padding-left: 5px; white-space: nowrap; font-size: .7rem; font-weight: 600; line-height: 14px; color: var(--color-muted); border-left: 1px solid var(--color-muted); pointer-events: none; }
+.overview span { position: absolute; top: 0; bottom: 0; min-width: 10px; background: color-mix(in srgb, var(--color-accent) 22%, transparent); border: 2px solid var(--color-accent); border-radius: 8px; cursor: grab; }
+.foot { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 2px 16px; padding: 9px 0 13px; font-size: .78rem; color: var(--color-muted); }
+.foot span { display: inline-flex; align-items: center; gap: 6px; }
+.keyDot { width: 10px; height: 10px; background: currentColor; border-radius: 50%; }
+.keyAbs { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+.keyBar { width: 18px; height: 11px; background: color-mix(in srgb, currentColor 26%, transparent); border: 1.5px solid currentColor; border-radius: 3px; }
+.keyEst { background: none; }
+.keyDot.keyEst { border: 2px solid currentColor; }
+.keyBar.keyEst { border-style: dashed; }
+
+/* ---------- 휴대폰: 화면 전체 ---------- */
+@media (max-width: 760px) {
+  .panel { height: 100dvh; padding-inline: 0; border: 0; border-radius: 0; }
+  .head { flex-wrap: wrap; gap: 4px 8px; padding: 8px 12px 10px 16px; }
+  .head h2 { order: -2; flex: 1 0 calc(100% - 60px); margin: 0; }
+  .close { order: -1; margin: 0; }
+  .chips { flex: 0 0 calc(100% + 28px); margin: 0 -12px 0 -16px; padding: 2px 16px; }
+  .chips button { height: 34px; padding: 0 12px; font-size: .82rem; }
+  .overview { height: 34px; margin: 10px 16px 0; }
+  .foot { padding: 9px 16px 12px; font-size: .8rem; }
+  .card { width: 320px; font-size: .92rem; }
+  .cardFull { font-size: .84rem; }
+  :global(html):has(.panel) { overflow: hidden; }
+}
+/* 가로로 든 휴대폰: 그림에 높이를 몰아준다 */
+@media (max-height: 460px) {
+  .panel { height: 100dvh; border: 0; border-radius: 0; }
+  .head { padding: 6px 0; }
+  .overview { height: 24px; margin-block: 6px; }
+  .foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .panel, .track, .panel .due, .panel .event { animation: none; transition: none; } }
