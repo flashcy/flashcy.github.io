@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import ScheduleBoard from '@/components/bk-conf/ScheduleBoard';
+import { untranslated } from '@/lib/bk-conf/i18n';
 import { schedule } from '@/lib/bk-conf/schedule';
 import { siteIcons } from '@/lib/site-icons';
 
@@ -28,8 +29,15 @@ function assertFresh() {
   }
 }
 
+/* 사전에 없는 도시나 분야가 엑셀에 들어오면 영어·중국어 화면에 한국어로 보인다. 배포를 막지는 않고 알리기만 한다. */
+function reportUntranslated() {
+  const words = untranslated(schedule.rows, schedule.fields);
+  if (words.length) console.warn(`[bk-conf] 번역 없음 (lib/bk-conf/i18n.ts 에 추가): ${words.join(', ')}`);
+}
+
 export default function Page() {
   assertFresh();
+  reportUntranslated();
   const url = (name: string) => encodeURI(`${ASSETS}/${name}`);
   return (
     <>
@@ -40,9 +48,9 @@ export default function Page() {
         fields={schedule.fields}
         rows={schedule.rows}
         files={[
-          { label: '엑셀', href: url(schedule.xlsx), download: true },
-          { label: '포스터 PDF', href: url(schedule.pdf) },
-          { label: 'BK 인정 목록', href: url('original/별첨1_Computer Science 분야 우수 국제학술대회 목록_4단계 BK21.pdf') },
+          { id: 'xlsx', href: url(schedule.xlsx), download: true },
+          { id: 'poster', href: url(schedule.pdf) },
+          { id: 'list', href: url('original/별첨1_Computer Science 분야 우수 국제학술대회 목록_4단계 BK21.pdf') },
         ]}
       />
     </>

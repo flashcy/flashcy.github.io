@@ -31,6 +31,43 @@
   --cat-lidar: #ec8246;
 }
 
+/* 중국어는 한국어 글꼴에 없는 글자만 다른 글꼴로 섞여 나오지 않게 중국어 글꼴을 앞에 둔다 */
+.page[data-lang="zh"] { font-family: var(--font-inter), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; }
+/* 영어는 말이 길다: 월 이름을 작게 쓰고, 날짜 옆의 말은 자리가 없으면 통째로 다음 줄로 넘긴다 */
+.page[data-lang="en"] .railIn { font-size: 1.2rem; }
+.page[data-lang="en"] .cPaper, .page[data-lang="en"] .cAbs { white-space: normal; }
+.page[data-lang="en"] :is(.paperDate, .absDate, .wd, .note) { white-space: nowrap; }
+.page[data-lang="en"] .note { display: inline-block; margin-left: 0; }
+.page[data-lang="en"] .wd:has(+ .note) { margin-right: 5px; }
+
+/* ---------- 언어 버튼: 밝게/어둡게 버튼(.theme-toggle)과 같은 크기로 바로 위에 놓는다 ---------- */
+.lang { position: fixed; right: 22px; bottom: 78px; z-index: 100; }
+.langBtn {
+  display: flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; padding: 0;
+  font: inherit; font-size: .92rem; font-weight: 600; line-height: 1;
+  color: var(--color-text); background: var(--color-card-bg);
+  border: 1px solid var(--color-rule); border-radius: 50%; box-shadow: var(--shadow-lg); cursor: pointer;
+  transition: transform .15s ease;
+}
+.langBtn:hover { transform: translateY(-2px); }
+.langMenu {
+  position: absolute; right: 0; bottom: calc(100% + 8px);
+  display: flex; flex-direction: column; min-width: 112px; padding: 5px;
+  background: var(--color-card-bg); border: 1px solid var(--color-rule); border-radius: 12px; box-shadow: var(--shadow-lg);
+}
+.langMenu button {
+  padding: 9px 12px; font: inherit; font-size: .88rem; text-align: left; white-space: nowrap;
+  color: var(--color-text); background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+.langMenu button:hover { background: var(--color-accent-soft); }
+.langMenu button[aria-pressed="true"] { font-weight: 700; background: var(--color-accent-soft); }
+:global([data-theme="dark"]) .langMenu button:hover, :global([data-theme="dark"]) .langMenu button[aria-pressed="true"] { background: var(--color-bg); }
+@media (max-width: 720px) {                        /* globals.css 가 밝게/어둡게 버튼을 줄이는 폭과 같다 */
+  .lang { right: 14px; bottom: 64px; }
+  .langBtn { width: 42px; height: 42px; }
+}
+
 /* ---------- 고정 영역 ---------- */
 .bar { position: sticky; top: 0; z-index: 30; background: var(--color-bg); padding: 18px 0 10px; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
@@ -86,7 +123,7 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.search:focus-visible, .chip:focus-visible, .sort:focus-visible, .reset:focus-visible, .page a:focus-visible {
+.langBtn:focus-visible, .langMenu button:focus-visible, .search:focus-visible, .chip:focus-visible, .sort:focus-visible, .reset:focus-visible, .page a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
