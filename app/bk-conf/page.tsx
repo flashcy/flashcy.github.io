@@ -4,11 +4,13 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 import ScheduleBoard from '@/components/bk-conf/ScheduleBoard';
 import { schedule } from '@/lib/bk-conf/schedule';
+import { siteIcons } from '@/lib/site-icons';
 
 export const metadata: Metadata = {
   title: 'BK 인정 학회 제출 일정',
   description:
     'BK21 인정 컴퓨터 분야 국제학술대회의 논문 제출 마감, 학회 기간, 장소, 인정 IF를 정렬하고 검색합니다.',
+  icons: siteIcons,
 };
 
 /* 사이트의 다른 내용과 이어지지 않는 단독 페이지로 둔다.

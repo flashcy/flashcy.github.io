@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Img from '@/components/Img';
+import { siteIcons } from '@/lib/site-icons';
 
 export const metadata: Metadata = {
   title: 'Chanyoung Kim — AI Researcher Portfolio',
   description:
     'Chanyoung Kim — AI Researcher. Generative Models, Multimodal Learning, Text-to-Motion.',
+  icons: siteIcons,
 };
 
 export default function Home() {
