@@ -13,7 +13,8 @@ import io, json, os, re, sys, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'public', 'assets')
-KEEP_PNG = {'favicon-64.png', 'favicon-64-dark.png', 'favicon-sloth-64.png', 'apple-touch-icon.png'}
+KEEP_PNG = {'favicon-64.png', 'favicon-64-dark.png', 'favicon-sloth-64.png',
+            'apple-touch-icon.png', 'apple-touch-icon-sloth.png'}
 QUALITY = 82
 
 DRY = '--dry' in sys.argv
